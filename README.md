@@ -133,4 +133,4 @@ If you use these analyses, please cite:
 
 Publication details and a DOI will be added if a preprint or published version becomes available.
 
-**Repository:** https://github.com/lnalborczyk/palin_double_pass
+**Repository:** https://github.com/lnalborczyk/doublepass_identifiability
