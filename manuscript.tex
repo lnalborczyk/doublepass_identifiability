@@ -1050,22 +1050,30 @@ parameter.
 
 \subsubsection{Simulation results}\label{simulation-results}
 
-Figure~\ref{fig-simulation-results} illustrates the recovery of both
-internal noise and response criterion across generating conditions and
-estimation procedures. Internal-noise estimates exhibited systematic
-errors that depended strongly on the generating noise level and upper
-fitting bound. When the upper bound was 5, intermediate noise levels
-were generally overestimated, whereas higher values tended to be
-underestimated. Increasing the bound to 10 produced substantial positive
-estimation errors at moderate-to-high noise levels. Response-criterion
-estimates displayed a different pattern: signed errors depended on the
-direction and magnitude of the generating criterion, with positive and
-negative errors tending to cancel when averaged across symmetric
-criterion conditions. Consequently, the near-zero aggregate criterion
-bias reported in Table~\ref{tbl-simulation-summary} should not be
-interpreted as an absence of conditional estimation bias. Across both
-parameters, differences between fitting procedures were comparatively
-small.
+Figure~\ref{fig-simulation-results} illustrates the recovery of internal
+noise and response criterion as functions of their respective generating
+values. Internal-noise estimates exhibited substantial positive mean
+estimation errors at intermediate noise levels, with the magnitude and
+location of the maximum depending strongly on the imposed upper fitting
+bound. Under a bound of 5, estimation errors became negative at high
+generating noise, whereas increasing the bound to 10 produced pronounced
+positive errors over a wider range. These patterns were remarkably
+similar across estimation procedures and relatively insensitive to the
+generating response criterion.
+
+Response-criterion estimates displayed a different, approximately
+antisymmetric pattern. Under the wider fitting bound, positive
+generating criteria tended to be overestimated and negative criteria
+underestimated, particularly at moderate-to-high internal-noise levels.
+Conversely, when internal noise was underestimated under the narrower
+bound, criterion estimates tended to move toward zero. These patterns
+are consistent with the dependence of marginal response probabilities on
+the standardised criterion, \(a=b/\sqrt{1+\sigma^2}\): overestimating
+internal noise can be partly compensated by increasing the absolute
+magnitude of the response criterion. Consequently, the near-zero
+aggregate criterion bias reported in Table~\ref{tbl-simulation-summary}
+conceals substantial conditional estimation errors that cancel across
+positive and negative generating criteria.
 
 \begin{figure}[!htbp]
 
