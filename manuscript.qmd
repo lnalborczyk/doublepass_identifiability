@@ -849,19 +849,21 @@ paired_summary <- paired_input |>
 #| warning: false
 #| message: false
 #| fig-width: 10
-#| fig-height: 10
+#| fig-height: 12.5
 #| out-width: "100%"
 #| fig-cap: |
-#|   Mean signed estimation error for internal noise and response criterion
-#|   across fitting configurations. The upper two rows show internal-noise
-#|   estimation error and the lower two rows show response-criterion
-#|   estimation error, each as a function of generating internal noise.
-#|   Within each parameter, rows distinguish the upper fitting bound
-#|   (5 or 10). Columns distinguish the fitting objective (MSE or
-#|   multinomial likelihood) and optimisation algorithm. Colours represent
-#|   the generating response criterion. The dashed horizontal line
-#|   indicates unbiased estimation. Results are based on 200 double-pass
-#|   stimulus pairs and successful fits only.
+#|   Mean signed estimation error for internal noise (A) and response
+#|   criterion (B) across fitting configurations. In panel A, error
+#|   is plotted against generating internal noise, with colours indicating
+#|   the generating response criterion. In panel B, error is plotted
+#|   against generating response criterion, with colours indicating
+#|   representative internal-noise values from 0 to 5.
+#|   Within each panel, rows distinguish the upper fitting bound
+#|   (5 or 10), whereas columns distinguish the fitting objective
+#|   (MSE or multinomial likelihood) and optimisation algorithm.
+#|   Dashed horizontal lines indicate unbiased estimation.
+#|   Results are based on 200 double-pass stimulus pairs and
+#|   successful fits only.
 
 # Import the simulation results
 results <- readRDS("simulation_results/double_pass_estimator_comparison_full.rds")
@@ -920,28 +922,93 @@ figure_data <- results |>
         )
 
 # Plot
-figure_data |> 
-    ggplot(
-        aes(
-        x = true_internal_noise,
-        y = mean_error,
-        colour = true_bias,
-        group = true_bias
-        )
-        ) +
+# figure_data |> 
+#     ggplot(
+#         aes(
+#         x = true_internal_noise,
+#         y = mean_error,
+#         colour = true_bias,
+#         group = true_bias
+#         )
+#         ) +
+#     geom_hline(
+#         yintercept = 0,
+#         linetype = "dashed",
+#         linewidth = 0.5
+#         ) +
+#     geom_line(linewidth = 0.8) +
+#     geom_point(size = 1.25) +
+#     ggh4x::facet_nested(
+#         rows = vars(parameter, upper_bound),
+#         cols = vars(loss_function, fit_method),
+#         labeller = label_value,
+#         drop = TRUE
+#         ) +
+#     scale_colour_gradientn(
+#         colours = c(
+#             "#276C77",
+#             "#70A7A7",
+#             "#D5DCE2",
+#             "#D9A28E",
+#             "#B9574F"
+#             ),
+#         values = scales::rescale(c(-2, -1, 0, 1, 2) ),
+#         limits = c(-2, 2),
+#         breaks = c(-2, -1, 0, 1, 2),
+#         name = "True response bias",
+#         guide = guide_colourbar(
+#             title.position = "top",
+#             barwidth = grid::unit(7, "cm"),
+#             barheight = grid::unit(0.4, "cm"),
+#             ticks.colour = "white",
+#             frame.colour = NA
+#             )
+#         ) +
+#     scale_x_continuous(breaks = 0:5) +
+#     labs(
+#         x = "True internal noise",
+#         y = "Mean signed estimation error"
+#         ) +
+#     theme(legend.position = "bottom")
+
+# ------------------------------------------------------------
+# Common plot elements
+# ------------------------------------------------------------
+
+common_layers <- list(
     geom_hline(
         yintercept = 0,
         linetype = "dashed",
         linewidth = 0.5
-        ) +
-    geom_line(linewidth = 0.8) +
-    geom_point(size = 1.25) +
+        ),
+    geom_line(linewidth = 0.8),
+    geom_point(size = 1.25),
     ggh4x::facet_nested(
-        rows = vars(parameter, upper_bound),
+        rows = vars(upper_bound),
         cols = vars(loss_function, fit_method),
         labeller = label_value,
         drop = TRUE
+        ),
+    labs(y = "Mean signed estimation error"),
+    theme(legend.position = "bottom")
+    )
+
+# ------------------------------------------------------------
+# A. Internal-noise estimation error
+# x = true noise; colour = true criterion
+# ------------------------------------------------------------
+
+p_noise <- figure_data |>
+    filter(parameter == "Internal noise") |>
+    ggplot(
+        aes(
+            x = true_internal_noise,
+            y = mean_error,
+            colour = true_bias,
+            group = true_bias
+            )
         ) +
+    common_layers +
     scale_colour_gradientn(
         colours = c(
             "#276C77",
@@ -953,21 +1020,77 @@ figure_data |>
         values = scales::rescale(c(-2, -1, 0, 1, 2) ),
         limits = c(-2, 2),
         breaks = c(-2, -1, 0, 1, 2),
-        name = "True response bias",
+        name = "True response criterion",
+        guide = guide_colourbar(
+            title.position = "top",
+            barwidth = grid::unit(7, "cm"),
+            barheight = grid::unit(0.4, "cm")
+            )
+        ) +
+    scale_x_continuous(breaks = 0:5) +
+    labs(x = "True internal noise")
+
+# ------------------------------------------------------------
+# B. Response-criterion estimation error
+# x = true criterion; colour = representative noise levels
+# ------------------------------------------------------------
+
+noise_levels <- c(0, 1, 2, 3, 4, 5)
+
+# ------------------------------------------------------------
+# B. Response-criterion estimation error
+# ------------------------------------------------------------
+
+p_criterion <- figure_data |>
+    filter(
+        parameter == "Response criterion",
+        true_internal_noise %in% noise_levels
+    ) |>
+    ggplot(
+        aes(
+            x = true_bias,
+            y = mean_error,
+            colour = true_internal_noise,
+            group = true_internal_noise
+        )
+    ) +
+    common_layers +
+    scale_colour_viridis_c(
+        option = "D",
+        limits = c(0, 5),
+        breaks = noise_levels,
+        name = "True internal noise",
         guide = guide_colourbar(
             title.position = "top",
             barwidth = grid::unit(7, "cm"),
             barheight = grid::unit(0.4, "cm"),
             ticks.colour = "white",
             frame.colour = NA
-            )
-        ) +
-    scale_x_continuous(breaks = 0:5) +
-    labs(
-        x = "True internal noise",
-        y = "Mean signed estimation error"
-        ) +
-    theme(legend.position = "bottom")
+        )
+    ) +
+    scale_x_continuous(
+        breaks = seq(-2, 2, by = 1)
+    ) +
+    labs(x = "True response criterion")
+
+# ------------------------------------------------------------
+# Combine using patchwork
+# ------------------------------------------------------------
+
+p_fig3 <- (
+    p_noise /
+    p_criterion
+    ) +
+    patchwork::plot_annotation(tag_levels = "A") &
+    theme(
+        plot.tag = element_text(
+            face = "bold",
+            size = 14
+            ),
+        plot.tag.position = "topleft"
+        )
+
+print(p_fig3)
 ```
 
 @tbl-simulation-summary further summarises parameter-recovery performance across the four estimation procedures, three sample sizes (100, 200, and 500 double-pass trials), and two internal-noise upper bounds (5 and 10). Performance metrics were pooled across generating response-bias values ranging from −2 to 2 and internal-noise standard deviations ranging from 0 to 5. Across configurations, the different estimation procedures produced broadly comparable recovery accuracy. The number of double-pass trials and the upper bound imposed on internal noise had more pronounced effects on estimation error, particularly at high generating noise levels.
@@ -2199,35 +2322,35 @@ coverage_long <- ci_results_positive |>
         ci_available,
         noise_covered,
         bias_covered
-    ) |>
+        ) |>
     pivot_longer(
         cols = c(noise_covered, bias_covered),
         names_to = "parameter",
         values_to = "covered"
-    ) |>
+        ) |>
     group_by(
         parameter,
         ntrials,
         internal_noise_upper_bound,
         true_internal_noise
-    ) |>
+        ) |>
     summarise(
         n_available = sum(ci_available),
         n_covered = sum(covered, na.rm = TRUE),
         .groups = "drop"
-    ) |>
+        ) |>
     mutate(
         coverage = if_else(
             n_available > 0,
             n_covered / n_available,
             NA_real_
-        ),
+            ),
 
         ci = map2(
             n_covered,
             n_available,
             wilson_interval
-        ),
+            ),
 
         conf.low = map_dbl(ci, ~.x[["lower"]]),
         conf.high = map_dbl(ci, ~.x[["upper"]]),
@@ -2236,19 +2359,19 @@ coverage_long <- ci_results_positive |>
             parameter,
             levels = c("noise_covered", "bias_covered"),
             labels = c("Internal noise", "Response criterion")
-        ),
+            ),
 
         ntrials = factor(
             ntrials,
             levels = c(100, 200, 500)
-        ),
+            ),
 
         upper_bound = factor(
             internal_noise_upper_bound,
             levels = c(5, 10),
-            labels = c("U = 5", "U = 10")
-        )
-    ) |>
+            labels = c("Upper bound = 5", "Uper bound = 10")
+            )
+        ) |>
     select(-ci)
 
 # --------------------------------------------------

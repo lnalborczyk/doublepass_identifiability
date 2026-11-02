@@ -40,7 +40,7 @@ For a zero response criterion ($b=0$), expected double-pass agreement is
 
 $$
 p_{\mathrm{agree}}(0,\sigma)
-=\frac12+\frac{1}{\pi}\arcsin\!\left(\frac{1}{1+\sigma^2}\right).
+=\frac12+\frac{1}{\pi}\arcsin\left(\frac{1}{1+\sigma^2}\right).
 $$
 
 As $\sigma\to\infty$, agreement approaches $0.5$. Distinct high-noise values therefore imply increasingly similar observable responses. The information about $\sigma$ available from agreement at $b=0$ scales asymptotically as $\sigma^{-6}$; this is a **high-noise approximation**, not a universal sample-size formula for arbitrary response criteria.
