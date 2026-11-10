@@ -3,13 +3,13 @@ library(tidyverse)
 # Expected agreement at zero response criterion
 p_agree <- function (sigma) {
     
-    0.5 + asin(1 / (1 + sigma^2)) / pi
+    0.5 + asin(1 / (1 + sigma^2) ) / pi
     
 }
 
 # Compute exact finite-sample mean estimation error
 exact_noise_bias <- function (true_sigma, upper_bound, N = 200L) {
-
+    
     k <- 0:N
 
     # Sampling probabilities of all possible agreement counts
@@ -33,12 +33,14 @@ exact_noise_bias <- function (true_sigma, upper_bound, N = 200L) {
             )
         )
 
-    tibble(
-        true_sigma = true_sigma,
-        upper_bound = upper_bound,
-        N = N,
-        mean_error = sum(weights * sigma_hat) - true_sigma,
-        upper_hit = sum(weights[k / N <= p_agree(upper_bound)])
+    return (
+        tibble(
+            true_sigma = true_sigma,
+            upper_bound = upper_bound,
+            N = N,
+            mean_error = sum(weights * sigma_hat) - true_sigma,
+            upper_hit = sum(weights[k / N <= p_agree(upper_bound)])
+            )
         )
     
 }
@@ -47,7 +49,7 @@ exact_noise_bias <- function (true_sigma, upper_bound, N = 200L) {
 analytical_results <- crossing(
     true_sigma = seq(0, 5, by = 0.5),
     upper_bound = c(5, 10),
-    N = c(100L, 200L, 500L)
+    N = c(100L, 200L, 500L, 1000L, 5000L, 10000L)
     ) |>
     pmap_dfr(function(true_sigma, upper_bound, N) {
         exact_noise_bias(true_sigma, upper_bound, N)
@@ -59,7 +61,7 @@ analytical_results |>
         aes(
             x = true_sigma,
             y = mean_error,
-            colour = factor(N),
+            colour = N,
             group = N
             )
         ) +
@@ -74,8 +76,7 @@ analytical_results |>
         x = "True internal noise",
         y = "Exact mean signed estimation error",
         colour = "Double-pass pairs"
-        ) +
-    theme_bw(base_size = 12)
+        )
 
 # The non-monotonic pattern of mean internal-noise estimation error can be
 # understood as the combined consequence of nonlinear estimation and parameter

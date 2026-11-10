@@ -992,27 +992,6 @@ and
 }.
 }\end{equation}
 
-We also computed the proportion of estimates close to the upper bound:
-
-\begin{equation}\phantomsection\label{eq-derivation-049}{
-P(\widehat{\sigma} \geq 0.99U).
-}\end{equation}
-
-Finally, we quantified bound sensitivity by comparing estimates obtained
-with upper bounds \(U=5\) and \(U=10\) for the same simulated dataset:
-
-\begin{equation}\phantomsection\label{eq-derivation-050}{
-\mathrm{Bound\ sensitivity}
-=
-\widehat{\sigma}_{U=10}
--
-\widehat{\sigma}_{U=5}.
-}\end{equation}
-
-Low bound sensitivity indicates that the data identify the parameter
-independently of the arbitrary fitting range. High bound sensitivity
-indicates weak identifiability.
-
 \subsubsection{Comparing MSE and multinomial
 likelihood}\label{comparing-mse-and-multinomial-likelihood}
 
@@ -1041,7 +1020,7 @@ generated observations.
 We quantified uncertainty in the estimated RMSE differences using 95\%
 percentile bootstrap intervals, obtained by resampling matched simulated
 datasets within each sample-size, generating-noise, and upper-bound
-condition (500 bootstrap resamples). These intervals characterize Monte
+condition (500 bootstrap resamples). These intervals characterise Monte
 Carlo uncertainty in the estimated difference in recovery performance,
 rather than uncertainty about an individual observer's internal-noise
 parameter.
@@ -1086,7 +1065,7 @@ colours indicating representative internal-noise values from 0 to 5.
 Within each panel, rows distinguish the upper fitting bound (5 or 10),
 whereas columns distinguish the fitting objective (MSE or multinomial
 likelihood) and optimisation algorithm. Dashed horizontal lines indicate
-unbiased estimation. Results are based on 200 double-pass stimulus pairs
+unbiased estimation. Results are based on 500 double-pass stimulus pairs
 and successful fits only.}
 
 \centering{
@@ -2023,21 +2002,6 @@ p_{\mathrm{agree}}(b,0)=1.
 }
 }\end{equation}
 
-Conversely, for any fixed finite response bias \(b\), when internal
-noise increases without bound:
-
-\begin{equation}\phantomsection\label{eq-derivation-087}{
-\lim_{\sigma\to\infty}
-\frac{b}{\sqrt{1+\sigma^2}}=0,
-}\end{equation}
-
-and
-
-\begin{equation}\phantomsection\label{eq-derivation-088}{
-\lim_{\sigma\to\infty}
-\frac{1}{1+\sigma^2}=0.
-}\end{equation}
-
 Using \(\Phi(0)=1/2\) and \(\Phi_2(0,0;0)=1/4\):
 
 \begin{equation}\phantomsection\label{eq-derivation-089}{
@@ -2202,8 +2166,8 @@ both estimated parameters as a function of generating internal noise.
 The results are pooled across generating response-criterion values, and
 95\% Wilson score intervals quantify Monte Carlo uncertainty in the
 coverage estimates. Table~\ref{tbl-profile-ci-performance} summarises
-interval availability, coverage, mean width, and upper-bound sensitivity
-across sample sizes and fitting bounds.
+interval availability, coverage, mean width, and upper-bound hits across
+sample sizes and fitting bounds.
 
 \begin{figure}[!htbp]
 
@@ -2311,8 +2275,8 @@ Thus, for large internal-noise values, Fisher information decreases
 approximately as the inverse sixth power of noise standard deviation.
 Maintaining the same local asymptotic precision therefore requires a
 number of independent double-pass observations increasing approximately
-as \(\sigma^6\) (e.g., increasing \(\sigma\) from 3 to 4, 5, or 6
-requires approximately 5.6, 21.4, or 64 times as many observations,
+as \(\sigma^6\) (e.g., increasing \(\sigma\) from 1 to 1.5, 2, or 3
+requires approximately 11.4, 64, or 729 times as many observations,
 respectively, under the asymptotic approximation).
 
 \subsubsection{Geometry of the multinomial

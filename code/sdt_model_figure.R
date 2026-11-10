@@ -3,7 +3,7 @@
 # ---------------------------------------------------- #
 # Written by Ladislas Nalborczyk                       #
 # E-mail: ladislas.nalborczyk@cnrs.fr                  #
-# Last updated on October 23, 2026                     #
+# Last updated on November 10, 2026                    #
 ########################################################
 
 library(tidyverse)
@@ -66,9 +66,9 @@ p1 <- dat |>
 
 p2 <- dat |>
     ggplot(aes(noise_pass1, noise_pass2) ) +
+    geom_hline(yintercept = 0, linewidth = 0.5, linetype = 2) +
+    geom_vline(xintercept = 0, linewidth = 0.5, linetype = 2) +
     geom_point(alpha = 0.2, size = 1) +
-    geom_hline(yintercept = 0, linetype = 2) +
-    geom_vline(xintercept = 0, linetype = 2) +
     coord_equal() +
     labs(
         title = "B. Independent internal noise",
@@ -92,9 +92,11 @@ p3 <- density_df |>
     geom_line(linewidth = 1) +
     geom_vline(
         xintercept = s_example,
+        linewidth = 0.5,
         linetype = 2) +
     geom_vline(
         xintercept = bias,
+        linewidth = 0.5, 
         linetype = 3
         ) +
     labs(
@@ -113,9 +115,9 @@ choice_df <- tibble(evidence = seq(-3, 3, length.out = 500) ) |>
 
 p4 <- choice_df |>
     ggplot(aes(evidence, p_choose_stim2) ) +
+    geom_vline(xintercept = bias, linewidth = 0.5, linetype = 2) +
+    geom_hline(yintercept = 0.5, linewidth = 0.5, linetype = 3) +
     geom_line(linewidth = 1) +
-    geom_vline(xintercept = bias, linetype = 2) +
-    geom_hline(yintercept = 0.5, linetype = 3) +
     coord_cartesian(ylim = c(0, 1) ) +
     labs(
         title = "D. Fixed decision criterion",
@@ -135,9 +137,9 @@ rho_theoretical <- 1 / (1 + sigma^2)
 
 p5 <- dat |>
     ggplot(aes(x = decision_pass1, y = decision_pass2) ) +
+    geom_vline(xintercept = bias, linewidth = 0.5, linetype = 2) +
+    geom_hline(yintercept = bias, linewidth = 0.5, linetype = 2) +
     geom_point(alpha = 0.2, size = 1) +
-    geom_vline(xintercept = bias, linetype = 2) +
-    geom_hline(yintercept = bias, linetype = 2) +
     coord_equal() +
     labs(
         title = "E. Correlated decision variables",
@@ -164,9 +166,10 @@ observed_agreement <- mean(dat$agreement)
 p6 <- agreement_df |>
     ggplot(aes(x = evidence, y = p_agree) ) +
     geom_line(linewidth = 1) +
-    geom_hline(yintercept = 0.5, linetype = 3) +
+    geom_hline(yintercept = 0.5, linewidth = 0.5, linetype = 3) +
     geom_hline(
         yintercept = observed_agreement,
+        linewidth = 0.5,
         linetype = 2
         ) +
     coord_cartesian(ylim = c(0.45, 1.02) ) +
