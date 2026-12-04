@@ -57,7 +57,7 @@ As $\sigma\to\infty$, expected agreement approaches $0.5$: different high-noise 
 
 *Figure 2. (A) Expected agreement for different absolute response criteria. (B) Agreement changes for a 0.5-unit increase in noise, compared with binomial sampling variability.*
 
-For illustration, under **zero response criterion**, approximately **397 double-pass stimulus pairs** are required to distinguish $\sigma=1$ from $\sigma=1.5$ with 80% power at a two-sided 5% level using the manuscript's agreement-based normal approximation. Distinguishing $\sigma=2$ from $\sigma=2.5$ requires approximately **4,815 pairs**. These are approximate calculations for prespecified agreement probabilities, **not** power guarantees for jointly estimating $b$ and $\sigma$.
+For illustration, under **zero response criterion**, approximately **397 double-pass stimulus pairs** are required to distinguish $\sigma=1$ from $\sigma=1.5$ with 80% power at a two-sided 5% level using the manuscript's agreement-based normal approximation. Distinguishing $\sigma=2$ from $\sigma=2.5$ requires approximately **4,815 pairs**.
 
 ## Parameter estimation and simulations
 
@@ -66,14 +66,7 @@ Two objectives are compared:
 1. **MSE (Study 2):** minimise equally weighted squared discrepancies between empirical and model-predicted agreement and marginal choice proportions.
 2. **Multinomial ML (Study 3):** maximise the likelihood of the four response patterns $(1,1)$, $(1,2)$, $(2,1)$, and $(2,2)$.
 
-Under the assumed symmetric double-pass model, the agreement rate, marginal response proportion, and sample size contain the parameter-relevant information in the response-pattern counts. ML therefore does **not** introduce new information about $b$ or $\sigma$; its main advantage is a principled sampling model that supports likelihood-based uncertainty quantification.
-
-| Study | Fitting objective | Optimisation algorithm | Label in Table 2 |
-|---|---|---|---|
-| 2 | MSE | Grid search | `Grid` |
-| 2 | MSE | Differential evolution | `DE-MSE` |
-| 3 | Multinomial ML | Differential evolution | `DE-ML` |
-| 3 | Multinomial ML | Box-constrained optimisation | `nlminb` |
+Under the assumed symmetric double-pass model, the agreement rate, marginal response proportion, and sample size contain the parameter-relevant information in the response-pattern counts. ML therefore does not introduce new information about $b$ or $\sigma$; its main advantage is a principled sampling model that supports likelihood-based uncertainty quantification.
 
 ### Main parameter-recovery design
 
@@ -87,7 +80,7 @@ The factorial simulation varies:
 
 ![Parameter-recovery results for noise and response criterion](manuscript_files/figure-pdf/fig-simulation-results-1.png)
 
-*Figure 3. Mean signed estimation errors. Panels **A** (noise) and **B** (criterion) show MSE results from **Study 2**; panels **C** (noise) and **D** (criterion) show multinomial ML results from **Study 3**. Within each panel, the two fitting bounds and optimisation algorithms are compared. The figure shows $N=500$ and successful fits.*
+*Figure 3. Mean signed estimation errors. Panels **A** (noise) and **B** (criterion) show MSE results from **Study 2**; panels **C** (noise) and **D** (criterion) show multinomial ML results from **Study 3**. Within each panel, the two fitting bounds and optimisation algorithms are compared. The figure shows N=500 and successful fits.*
 
 The principal patterns are similar across algorithms: estimation accuracy deteriorates as noise becomes less informative; the upper fitting bound has a substantial effect on error distributions; and criterion errors are partly coupled to noise errors through the standardised criterion $a=b/\sqrt{1+\sigma^2}$. Mean criterion errors can cancel across opposite generating criteria, even when recovery for an individual condition is poor.
 
@@ -97,7 +90,7 @@ The multinomial-likelihood approach provides **profile-likelihood confidence int
 
 A separate coverage simulation uses $N\in\{100,200,500\}$, five generating criterion values ($-2,-1,0,1,2$), eight positive noise values ($0.5$ to $4$ in steps of $0.5$), 1,000 replicates per condition, upper bounds $U\in\{5,10\}$, and `nlminb` fitting with 201-point likelihood profiles. The $\sigma=0$ boundary is excluded from this coverage assessment.
 
-Across aggregated conditions, interval availability is approximately **99.9–100%**, empirical coverage of the nominal 95% **noise intervals is approximately 95.6–96.6%**, and **33.3–67.8%** of available intervals reach the upper fitting bound, depending on sample size and bound. Coverage is assessed conditional on interval availability, which is also reported separately. Thus, good coverage does not necessarily imply a narrow or informative interval.
+Across aggregated conditions, interval availability is approximately **99.9-100%**, empirical coverage of the nominal 95% **noise intervals is approximately 95.6-96.6%**, and **33.3-67.8%** of available intervals reach the upper fitting bound, depending on sample size and bound. Coverage is assessed conditional on interval availability, which is also reported separately. Thus, good coverage does not necessarily imply a narrow or informative interval.
 
 ## Reporting recommendations
 
@@ -126,24 +119,8 @@ The Quarto source currently reads several **precomputed CSV files**. The full Mo
 
 The main Monte Carlo results (for example `double_pass_estimator_comparison_full.csv` or `.rds`) can be **much larger** than the derived figure/table summaries. Some detailed coverage outputs may also be large. These files may be deliberately kept outside Git or stored in a separate research-data archive. A fresh clone cannot be assumed to reproduce the complete PDF until all required data files and extensions are available.
 
-### Render locally
-
-From the repository root, with R dependencies, Quarto, the `apaquarto` extension, and the required files available:
-
-```bash
-quarto render manuscript.qmd --to apaquarto-pdf
-```
-
-The current Quarto YAML also contains an **absolute macOS font path** (`mainfontoptions`) configured for the original author's TeX installation. Other users may need to adjust or remove that path before rendering on their computers. Similarly, the automatic package-citation step uses `grateful` and may need an intact local R package environment.
-
-For collaboration, the `.qmd` source and compact CSV summaries can be shared independently of large simulation outputs. Rendering from locally available data does **not** by itself synchronize the resulting PDF to other collaborators; the compiled `manuscript.pdf` should be shared or published separately when an up-to-date reading copy is needed.
-
-The repository contains manuscript analyses, but **no single verified end-to-end command for regenerating all simulation datasets is documented here**. To reproduce the simulations, consult the relevant scripts and their configuration/output paths; do not assume the CSV summaries are independently sufficient to regenerate the original Monte Carlo replicates.
-
 ## Citation
 
 If you use this work, please cite the accompanying manuscript:
 
 > Nalborczyk, L., & Aucouturier, J.-J. (2026). *How reliably can internal noise be estimated? Fundamental limits of the double-pass method.* Manuscript.
-
-The estimation software is available in [`palin`](https://github.com/neuro-team-femto/palin). Publication metadata and a DOI can be added when a preprint or published version is available.
