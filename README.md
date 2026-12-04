@@ -1,136 +1,149 @@
-# When is internal noise identifiable? Reliability limits of double-pass measurements
+# How reliably can internal noise be estimated? Fundamental limits of the double-pass method
 
-Code, simulations, and figures accompanying the manuscript *When is internal noise identifiable? Reliability limits of double-pass measurements* by **Ladislas Nalborczyk** and **Jean-Julien Aucouturier**.
+Code, analyses, simulations, and figures accompanying the manuscript **"How reliably can internal noise be estimated? Fundamental limits of the double-pass method"**.
 
-Double-pass experiments estimate internal noise by measuring how consistently an observer responds when the same stimuli are presented twice. But how precisely can internal noise be recovered, especially when repeated responses approach chance-level agreement?
+The double-pass method estimates an observer's internal noise from the consistency of responses to repeated presentations of identical stimuli. We investigate a central limitation of this approach: **how reliably can internal noise be estimated when repeated-response agreement becomes insensitive to changes in noise magnitude?** We combine analytical results from Gaussian signal detection theory (SDT), a simulation study of conventional estimation procedures, and a multinomial-likelihood formulation developed to quantify uncertainty in individual estimates.
 
-This project addresses that question using analytical results from Gaussian signal detection theory (SDT) and simulations comparing mean-squared-error (MSE) estimation with multinomial maximum likelihood (ML).
+## Main findings
 
-## Key findings
+- **High noise is weakly identified in realistic samples.** At zero response criterion, Fisher information about the internal-noise standard deviation decreases asymptotically as $\sigma^{-6}$. Recovering comparable precision therefore requires increasingly many double-pass pairs as noise increases.
+- **Sampling and parameter bounds matter more than the fitting algorithm.** Mean-squared-error (MSE) and multinomial maximum-likelihood (ML) procedures yield broadly similar point-estimation accuracy. At high noise, estimates can be strongly affected by the upper fitting bound even when numerical optimisation converges.
+- **Point estimates alone can be misleading.** The sampling distribution of estimated noise can be highly asymmetric, and signed criterion errors can cancel when aggregated across positive and negative generating criteria.
+- **Likelihood-based intervals quantify, rather than eliminate, weak identification.** We develop a multinomial-likelihood formulation to construct profile-likelihood confidence intervals. Their aggregated empirical coverage is approximately nominal, but many intervals extend to the imposed upper fitting bound.
 
-- **High internal noise is difficult to identify precisely.** At zero response criterion, Fisher information about the noise standard deviation decreases asymptotically as $\sigma^{-6}$, implying rapidly increasing sample-size requirements at high noise levels.
-- **The fitting objective is not the principal limitation.** MSE and multinomial ML generally achieve similar point-estimation accuracy; noise magnitude, sample size, and fitting bounds matter much more.
-- **Numerical convergence is not statistical precision.** Estimates can be sensitive to the imposed upper bound even when optimisation succeeds. Profile-likelihood confidence intervals help reveal this uncertainty.
+## Studies at a glance
 
-## The double-pass SDT model
+| Study | Question | Approach |
+|---|---|---|
+| **Study 1 — Analytical reliability limits** | How sensitive is double-pass agreement to internal noise? | Exact Gaussian SDT agreement function, local sensitivity, and approximate sample-size calculations at zero criterion |
+| **Study 2 — MSE estimation** | How do generating parameters, sample size, fitting bounds, and optimisation affect parameter recovery? | Simulations using grid search and differential evolution (`DEoptim`) to minimise MSE |
+| **Study 3 — Multinomial likelihood** | Can uncertainty in individual estimates be quantified explicitly? | Multinomial ML fitting (`DEoptim`, `nlminb`), matched MSE comparisons, and profile-likelihood confidence-interval coverage simulations |
 
-Each stimulus has latent evidence $s_i \sim \mathcal{N}(0,1)$. Its two presentations share that evidence but have independent internal noise:
+## Gaussian double-pass SDT model
+
+Each stimulus has latent evidence $s_i\sim\mathcal{N}(0,1)$. Two presentations of the same stimulus share that evidence but receive independent internal-noise samples:
 
 $$
-x_{ir}=s_i+\epsilon_{ir}, \qquad
+x_{ir}=s_i+\epsilon_{ir},\qquad
 \epsilon_{ir}\overset{\mathrm{iid}}{\sim}\mathcal{N}(0,\sigma^2),
 \qquad r\in\{1,2\}.
 $$
 
-The observer chooses response 1 when $x_{ir}\leq b$ and response 2 otherwise. The two fitted parameters are the **response criterion** $b$ (which governs response bias) and **internal-noise standard deviation** $\sigma$.
-
-Because both passes share stimulus evidence, the decision variables have correlation
+The observer chooses response 1 when $x_{ir}\le b$ and response 2 otherwise. The fitted parameters are the **response criterion** $b$ and **internal-noise standard deviation** $\sigma$. Shared evidence induces correlation between the decision variables on the two passes:
 
 $$
-\rho=\frac{1}{1+\sigma^2}.
+\rho=\frac{1}{1+\sigma^2},\qquad
+a=\frac{b}{\sqrt{1+\sigma^2}},
 $$
+
+where $a$ is the standardised response criterion.
 
 ![Illustration of the Gaussian double-pass SDT model](manuscript_files/figure-pdf/fig-sdt-assumptions-1.png)
 
-*Figure 1. Stimulus variability, independent pass-specific noise, noisy decision variables, response selection, and repeated-response agreement.*
+*Figure 1. Stimulus variability, independent pass-specific noise, noisy decision variables, response selection, and double-pass agreement.*
 
-## Why estimation becomes difficult
+### Why high noise is hard to estimate
 
-For a zero response criterion ($b=0$), expected double-pass agreement is
+When $b=0$, the exact expected agreement is
 
 $$
 p_{\mathrm{agree}}(0,\sigma)
-=\frac12+\frac{1}{\pi}\arcsin\left(\frac{1}{1+\sigma^2}\right).
+=\frac12+\frac{1}{\pi}\arcsin\!\left(\frac{1}{1+\sigma^2}\right).
 $$
 
-As $\sigma\to\infty$, agreement approaches $0.5$. Distinct high-noise values therefore imply increasingly similar observable responses. The information about $\sigma$ available from agreement at $b=0$ scales asymptotically as $\sigma^{-6}$; this is a **high-noise approximation**, not a universal sample-size formula for arbitrary response criteria.
+As $\sigma\to\infty$, expected agreement approaches $0.5$: different high-noise values imply increasingly similar observable response distributions. Smaller datasets make those distributions harder to distinguish because of greater sampling variability. This is a problem of **practical identification**, not structural non-identifiability of finite parameters under the assumed model.
 
 ![Agreement predictions and statistical resolution constraints](manuscript_files/figure-pdf/fig-agreement-identification-1.png)
 
-*Figure 2. (A) Expected double-pass agreement across noise and criterion values. (B) Changes in agreement compared with binomial sampling variability at different trial counts.*
+*Figure 2. (A) Expected agreement for different absolute response criteria. (B) Agreement changes for a 0.5-unit increase in noise, compared with binomial sampling variability.*
 
-**Experimental-design implication:** Required sample size depends on the noise range and the degree of precision needed. Increasing the number of repeated stimulus pairs helps, but cannot make high-noise estimates precise without sufficient information in the observations.
+For illustration, under **zero response criterion**, approximately **397 double-pass stimulus pairs** are required to distinguish $\sigma=1$ from $\sigma=1.5$ with 80% power at a two-sided 5% level using the manuscript's agreement-based normal approximation. Distinguishing $\sigma=2$ from $\sigma=2.5$ requires approximately **4,815 pairs**. These are approximate calculations for prespecified agreement probabilities, **not** power guarantees for jointly estimating $b$ and $\sigma$.
 
-## Comparing estimation procedures
+## Parameter estimation and simulations
 
-We jointly estimate $b$ and $\sigma$ using two fitting objectives:
+Two objectives are compared:
 
-1. **MSE:** minimize squared discrepancies between observed and model-predicted agreement and marginal response proportions.
-2. **Multinomial ML:** maximize the probability of the four double-pass response patterns $(1,1)$, $(1,2)$, $(2,1)$, and $(2,2)$.
+1. **MSE (Study 2):** minimise equally weighted squared discrepancies between empirical and model-predicted agreement and marginal choice proportions.
+2. **Multinomial ML (Study 3):** maximise the likelihood of the four response patterns $(1,1)$, $(1,2)$, $(2,1)$, and $(2,2)$.
 
-Under the symmetric Gaussian SDT model, agreement and marginal response proportion are sufficient statistics for the two parameters. **ML does not recover additional parameter-relevant information** from the raw response-pattern counts; its principal benefit is explicitly modeling their sampling distribution and supporting likelihood-based intervals.
+Under the assumed symmetric double-pass model, the agreement rate, marginal response proportion, and sample size contain the parameter-relevant information in the response-pattern counts. ML therefore does **not** introduce new information about $b$ or $\sigma$; its main advantage is a principled sampling model that supports likelihood-based uncertainty quantification.
 
-| Objective | Optimization method |
-|---|---|
-| MSE | Grid search |
-| MSE | Differential evolution (`DEoptim`) |
-| Multinomial ML | `nlminb` |
-| Multinomial ML | Differential evolution (`DEoptim`) |
+| Study | Fitting objective | Optimisation algorithm | Label in Table 2 |
+|---|---|---|---|
+| 2 | MSE | Grid search | `Grid` |
+| 2 | MSE | Differential evolution | `DE-MSE` |
+| 3 | Multinomial ML | Differential evolution | `DE-ML` |
+| 3 | Multinomial ML | Box-constrained optimisation | `nlminb` |
 
-### Simulation design and results
+### Main parameter-recovery design
 
-The main parameter-recovery study varies the number of double-pass stimulus pairs (**100, 200, 500**), generating criterion (**−2 to 2**, steps of 0.5), generating noise SD (**0 to 5**, steps of 0.5), and upper fitting bound (**5 or 10**). Each generating condition is replicated **1,000 times**, and estimators are compared on matched simulated datasets.
+The factorial simulation varies:
 
-Across these conditions, the main patterns are:
-
-- Point-estimation accuracy is broadly similar across fitting objectives and optimisers.
-- Estimation errors increase with internal noise and depend substantially on the upper fitting bound.
-- Small *overall* criterion bias can conceal criterion-dependent errors of opposite signs.
-- Increasing the number of repeated stimulus pairs improves recovery but does not eliminate weak identification at high noise levels.
+- Double-pass stimulus pairs: **$N=100,200,500$**.
+- Generating response criterion: **$b=-2$ to $2$**, in steps of 0.5.
+- Generating noise standard deviation: **$\sigma=0$ to $5$**, in steps of 0.5.
+- Upper noise-fitting bounds: **$U=5$ or $10$** (with response criterion fitted over $[-5,5]$).
+- **1,000 replicates per generating condition**, with matched simulated datasets across fitting methods and bounds.
 
 ![Parameter-recovery results for noise and response criterion](manuscript_files/figure-pdf/fig-simulation-results-1.png)
 
-*Figure 3. Conditional mean signed estimation errors for internal noise and response criterion across fitting configurations.*
+*Figure 3. Mean signed estimation errors. Panels **A** (noise) and **B** (criterion) show MSE results from **Study 2**; panels **C** (noise) and **D** (criterion) show multinomial ML results from **Study 3**. Within each panel, the two fitting bounds and optimisation algorithms are compared. The figure shows $N=500$ and successful fits.*
 
-### Uncertainty and parameter bounds
+The principal patterns are similar across algorithms: estimation accuracy deteriorates as noise becomes less informative; the upper fitting bound has a substantial effect on error distributions; and criterion errors are partly coupled to noise errors through the standardised criterion $a=b/\sqrt{1+\sigma^2}$. Mean criterion errors can cancel across opposite generating criteria, even when recovery for an individual condition is poor.
 
-The multinomial model permits **profile-likelihood confidence intervals** for both parameters. Interval coverage and interval *informativeness* are distinct: an interval may contain the generating value yet remain so wide that it reaches the upper fitting bound.
+### Uncertainty quantification in Study 3
 
-## Practical recommendations
+The multinomial-likelihood approach provides **profile-likelihood confidence intervals** for $b$ and $\sigma$ by fixing one parameter while re-optimising the other. For a nominal 95% interval, candidate values are retained when the increase in profiled negative log-likelihood is no greater than $\chi^2_{1,0.95}/2\approx1.92$.
 
-When reporting internal-noise estimates from double-pass data, include:
+A separate coverage simulation uses $N\in\{100,200,500\}$, five generating criterion values ($-2,-1,0,1,2$), eight positive noise values ($0.5$ to $4$ in steps of $0.5$), 1,000 replicates per condition, upper bounds $U\in\{5,10\}$, and `nlminb` fitting with 201-point likelihood profiles. The $\sigma=0$ boundary is excluded from this coverage assessment.
 
-- Estimated $\sigma$ **and** response criterion $b$.
-- Confidence intervals or another explicit uncertainty measure.
-- Number of **stimulus pairs** (not merely the number of individual presentations).
-- Parameter bounds, including whether estimates or interval endpoints reach a bound.
-- Sensitivity to plausible alternative upper fitting bounds.
+Across aggregated conditions, interval availability is approximately **99.9–100%**, empirical coverage of the nominal 95% **noise intervals is approximately 95.6–96.6%**, and **33.3–67.8%** of available intervals reach the upper fitting bound, depending on sample size and bound. Coverage is assessed conditional on interval availability, which is also reported separately. Thus, good coverage does not necessarily imply a narrow or informative interval.
 
-When different high-noise values are nearly observationally indistinguishable, interpret the estimate as **high but imprecisely determined**, rather than emphasising a single point estimate.
+## Reporting recommendations
+
+For double-pass estimates, report the fitted internal-noise standard deviation **and** response criterion, their uncertainty (preferably interval endpoints and widths), the number of **double-pass pairs** rather than just individual presentations, the fitting parameter bounds, and sensitivity to plausible alternative bounds. Flag point estimates or confidence intervals that reach fitting boundaries. A high-noise estimate with a broad or boundary-limited interval should be described as **high but imprecisely estimated**, rather than as a precisely determined magnitude.
 
 ## Reproducibility
 
-### Software
+### Software and manuscript
 
-Analyses were developed in **R 4.5.2** and use the [`palin` R package](https://github.com/neuro-team-femto/palin), along with other R packages used by the simulations and figures. Rendering the manuscript requires [Quarto](https://quarto.org/).
+The analyses were developed in **R 4.5.2** with the [`palin` R package](https://github.com/neuro-team-femto/palin) and additional dependencies listed in the manuscript. The manuscript uses [Quarto](https://quarto.org/), the `apaquarto-pdf` extension, and a XeLaTeX-capable TeX installation.
 
-### Repository contents
+The Quarto source currently reads several **precomputed CSV files**. The full Monte Carlo simulation outputs need not be loaded at each render; they can be processed locally into the summaries used by the manuscript.
 
-| Path | Purpose |
+| File or directory | Role |
 |---|---|
-| `manuscript.qmd` | Quarto manuscript source, including analyses and figures |
-| `simulation_results/` | Estimator-comparison outputs expected by the manuscript |
-| `simulation_results_ci/` | Profile-likelihood coverage outputs expected by the manuscript |
-| `manuscript_files/` | Rendered figure assets referenced in this README |
+| `manuscript.qmd` | Main Quarto manuscript, analyses, figures, and appendices |
+| `code/sdt_model_figure.R` | Code sourced to generate the SDT illustration (Figure 1) |
+| `simulation_results/paired_summary.csv` | Paired MSE-versus-ML RMSE comparison (Figure 4) |
+| `simulation_results/figure_data.csv` | Mean signed estimation errors (Figure 3) |
+| `simulation_results/table_summary.csv` | Main recovery comparison (Table 2) |
+| `simulation_results/error_data.csv` | Error distributions in Appendix B |
+| `simulation_results_ci/ci_results_full.csv` | Profile-likelihood coverage analyses (Appendix C) |
+| `references.bib`, `grateful-refs.bib` | Manuscript and software bibliographies |
+| `_extensions/` | Quarto extension resources, including `apaquarto` |
+| `manuscript_files/figure-pdf/` | Figure assets linked in this README, when included in the repository |
 
-### Render the manuscript
+The main Monte Carlo results (for example `double_pass_estimator_comparison_full.csv` or `.rds`) can be **much larger** than the derived figure/table summaries. Some detailed coverage outputs may also be large. These files may be deliberately kept outside Git or stored in a separate research-data archive. A fresh clone cannot be assumed to reproduce the complete PDF until all required data files and extensions are available.
 
-From the repository root, after installing the R dependencies and making the required simulation-result files available:
+### Render locally
+
+From the repository root, with R dependencies, Quarto, the `apaquarto` extension, and the required files available:
 
 ```bash
-quarto render manuscript.qmd
+quarto render manuscript.qmd --to apaquarto-pdf
 ```
 
-**Important:** The full Monte Carlo outputs can be large and are not necessarily included in Git. In particular, large raw result files may exceed GitHub's 100 MB per-file limit. A fresh clone may therefore **not** render the manuscript without first generating or obtaining the required results. Consult the simulation scripts in the repository for their configuration and output paths; no single verified end-to-end simulation command is specified here.
+The current Quarto YAML also contains an **absolute macOS font path** (`mainfontoptions`) configured for the original author's TeX installation. Other users may need to adjust or remove that path before rendering on their computers. Similarly, the automatic package-citation step uses `grateful` and may need an intact local R package environment.
 
-## Software and citation
+For collaboration, the `.qmd` source and compact CSV summaries can be shared independently of large simulation outputs. Rendering from locally available data does **not** by itself synchronize the resulting PDF to other collaborators; the compiled `manuscript.pdf` should be shared or published separately when an up-to-date reading copy is needed.
 
-Parameter estimation is implemented using [`palin`](https://github.com/neuro-team-femto/palin). This repository contains the analyses supporting the associated methodological manuscript.
+The repository contains manuscript analyses, but **no single verified end-to-end command for regenerating all simulation datasets is documented here**. To reproduce the simulations, consult the relevant scripts and their configuration/output paths; do not assume the CSV summaries are independently sufficient to regenerate the original Monte Carlo replicates.
 
-If you use these analyses, please cite:
+## Citation
 
-> Nalborczyk, L., & Aucouturier, J.-J. (2026). *When is internal noise identifiable? Reliability limits of double-pass measurements.* Manuscript.
+If you use this work, please cite the accompanying manuscript:
 
-Publication details and a DOI will be added if a preprint or published version becomes available.
+> Nalborczyk, L., & Aucouturier, J.-J. (2026). *How reliably can internal noise be estimated? Fundamental limits of the double-pass method.* Manuscript.
 
-**Repository:** https://github.com/lnalborczyk/doublepass_identifiability
+The estimation software is available in [`palin`](https://github.com/neuro-team-femto/palin). Publication metadata and a DOI can be added when a preprint or published version is available.
