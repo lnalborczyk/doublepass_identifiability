@@ -1,6 +1,6 @@
-# How reliably can internal noise be estimated? Fundamental limits of the double-pass method
+# How reliable are internal noise estimates? Fundamental limits of the double-pass method
 
-Code, analyses, simulations, and figures accompanying the manuscript **"How reliably can internal noise be estimated? Fundamental limits of the double-pass method"**.
+Code, analyses, simulations, and figures accompanying the manuscript **"How reliable are internal noise estimates? Fundamental limits of the double-pass method"**.
 
 The double-pass method estimates an observer's internal noise from the consistency of responses to repeated presentations of identical stimuli. We investigate a central limitation of this approach: **how reliably can internal noise be estimated when repeated-response agreement becomes insensitive to changes in noise magnitude?** We combine analytical results from Gaussian signal detection theory (SDT), a simulation study of conventional estimation procedures, and a multinomial-likelihood formulation developed to quantify uncertainty in individual estimates.
 
@@ -123,4 +123,4 @@ The main Monte Carlo results (for example `double_pass_estimator_comparison_full
 
 If you use this work, please cite the accompanying manuscript:
 
-> Nalborczyk, L., & Aucouturier, J.-J. (2026). *How reliably can internal noise be estimated? Fundamental limits of the double-pass method.* Manuscript.
+> Nalborczyk, L., & Aucouturier, J.-J. (2026). How reliable are internal noise estimates? Fundamental limits of the double-pass method". *bioRxiv*.

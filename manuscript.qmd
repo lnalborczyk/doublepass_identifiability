@@ -1,5 +1,5 @@
 ---
-title: "How reliably can internal noise be estimated? Fundamental limits of the double-pass method"
+title: "How reliable are internal noise estimates? Fundamental limits of the double-pass method"
 shorttitle: "Reliability limits of double passes"
 author:
   - name: Ladislas Nalborczyk
@@ -40,7 +40,7 @@ author-note:
   disclosures:
     conflict-of-interest: "The authors have no conflicts of interest to disclose."
 
-abstract: "The double-pass method estimates internal noise from the consistency of responses to repeated presentations of identical stimuli. Although conceptually straightforward, the reliability of these estimates depends on how precisely internal noise can be recovered from observed response agreement, particularly when the number of trials is limited or internal noise is high. Here, we investigate the statistical limits of double-pass estimation under a Gaussian signal detection theory model. First, we derive an analytical expression for the sensitivity of expected response agreement to internal noise, demonstrating that this sensitivity declines sharply as noise increases. Under zero response bias, distinguishing internal-noise standard deviations of 1.0 and 1.5 requires approximately 400 double-pass stimulus pairs to achieve 80% statistical power, whereas distinguishing values of 2.0 and 2.5 requires approximately 4,800 pairs. Second, simulations varying response criterion, internal noise, sample size, fitting algorithm, and parameter bounds demonstrate that estimation accuracy deteriorates substantially at high noise levels and is particularly sensitive to the imposed upper fitting bound. To quantify the uncertainty associated with individual estimates, we develop a multinomial-likelihood approach that enables the construction of profile-likelihood confidence intervals. Comparing this approach with conventional mean-squared-error minimisation, we find remarkably similar point-estimation accuracy, while the resulting confidence intervals achieve approximately nominal coverage and reveal substantial uncertainty, often extending to the imposed upper fitting bound. Together, these findings highlight fundamental limits on the practical identifiability of internal noise and underscore the importance of reporting estimation uncertainty and sensitivity to parameter bounds alongside point estimates."
+abstract: "In psychophysical experiments, the double-pass method is widely used to estimate internal noise from the consistency of responses to repeated presentations of identical stimuli. Although the method is conceptually straightforward, it remains unclear how accurately internal noise can be estimated when the number of trials is limited or internal noise is high. Here, we investigate the statistical limits of double-pass estimation under a Gaussian signal detection theory model. First, we derive an analytical expression for the sensitivity of expected response agreement to internal noise, showing that this sensitivity declines sharply as noise increases. In the absence of response bias, detecting an increase in internal-noise standard deviation from a reference value of 1.0 to 1.5 requires approximately 400 double-pass stimulus pairs to achieve 80% statistical power, but this number rises to approximately 4,800 pairs for an increase from 2.0 to 2.5. Second, simulations with varying response criteria, internal-noise levels, sample sizes, fitting algorithms, and parameter bounds demonstrate that estimation accuracy deteriorates substantially at high noise levels and is particularly sensitive to the upper bound of the search interval. Third, we introduce a multinomial-likelihood approach that provides little improvement in point-estimation accuracy over conventional mean squared error minimisation, but enables the construction of profile-likelihood confidence intervals. These intervals achieve empirical coverage close to their intended 95% level while revealing substantial estimation uncertainty, particularly regarding the upper limits of plausible internal-noise values. Together, these findings highlight fundamental limits on the practical identifiability of internal noise and underscore the importance of reporting estimation uncertainty and sensitivity to parameter bounds alongside point estimates."
 
 keywords: [signal detection theory, internal noise, response bias, double pass, psychophysics]
 floatsintext: true
@@ -149,29 +149,29 @@ theme_set(
 
 Behavioural responses to identical sensory inputs are not necessarily identical. Perceptual decisions exhibit variability arising from multiple sources, including sensory encoding, decision processes, and response execution. Within signal detection theory (SDT), this variability is commonly represented as *internal noise*, a stochastic component of the decision variable that limits the reproducibility of behavioural responses [@green1966signal; @macmillan2005detection]. Although internal noise is sometimes treated as a nuisance parameter, its magnitude is increasingly considered of mechanistic importance for sensory and cognitive processing, linked to demographic and cognitive factors in both health [@YAN20] and disease [@VILI17-2; @ADL24]. Understanding how sensory representations and internal variability jointly determine behaviour is therefore a central objective of psychophysical modelling [@burgess1988visual; @lu2008characterizing].
 
-A widely used approach for estimating internal noise is the *double-pass procedure*, in which the same stimuli are presented twice and response consistency is measured across presentations [@burgess1988visual; @neri2010how]. Within an SDT framework, repeated presentations have identical stimulus evidence but are corrupted by independently sampled internal noise. Consequently, their agreement provides information about internal variability that cannot generally be recovered from the sole proportions of response categories across non-repeated trials. Whereas other procedures exist to estimate internal noise [e.g., @vilidaite2017individual], double-pass consistency is particularly easy to deploy in standard 2AFC tasks, and has become a method of choice in recent reverse-correlation studies of visual and auditory cognition [e.g., @goupil2021listeners; @neri2010how; @ponsot2018cracking; @ranty2026acoustic]. 
+A widely used approach for estimating internal noise is the *double-pass procedure*, in which the same stimuli are presented twice and response consistency is measured across presentations [@burgess1988visual; @neri2010how]. Within an SDT framework, repeated presentations have identical stimulus evidence but are corrupted by independently sampled internal noise. Consequently, their agreement provides information about internal variability that cannot generally be recovered from marginal response proportions alone across non-repeated trials. Although other procedures for estimating internal noise exist [e.g., @vilidaite2017individual], double-pass consistency is particularly easy to deploy in standard two-alternative forced-choice (2AFC) tasks, and has become a widely used method in recent reverse-correlation studies of visual and auditory cognition [e.g., @goupil2021listeners; @neri2010how; @ponsot2018cracking; @ranty2026acoustic]. 
 
-Despite its conceptual simplicity, double-pass estimation presents important practical challenges. Repeating stimuli increases experimental duration, which may be problematic in short experiments or when studying participants vulnerable to fatigue. Moreover, double-pass measurements are susceptible to fluctuations in attention, response strategy, or other internal states across presentations [@ADL24]. Previous methodological work has investigated whether the temporal arrangement of repeated presentations affects estimates of internal noise. For example, @hasan2012estimation compared different double-pass delivery strategies (in chronological or permuted order), finding no difference.
+Despite its conceptual simplicity, double-pass estimation presents important practical challenges. Repeating stimuli increases experimental duration, which may be problematic in short experiments or when studying participants vulnerable to fatigue. Moreover, double-pass measurements are susceptible to fluctuations in attention, response strategy, or other internal states across presentations [@ADL24]. Previous methodological work has investigated whether the temporal arrangement of repeated presentations affects estimates of internal noise. For example, @hasan2012estimation compared different double-pass delivery strategies (in the original or a permuted order), finding no difference.
 
-Perhaps most importantly, the statistical reliability of double-pass measurements depends on the relationship between the underlying internal-noise parameter and the observable response probabilities. In more detail, double-pass estimation proceeds by jointly recovering response bias and internal noise through the minimisation of the discrepancy (mean squared error, MSE) between observed and model-predicted values of two statistics: the probability of agreement over repeated trials, and the probability of answering each of the response categories (i.e., marginal response proportions). Crucially, this procedure faces an important constraint on practical identifiability: as internal noise increases, distinct noise values generate increasingly similar response distributions, while smaller numbers of trials make these distributions harder to distinguish because of greater sampling variability. As a result, internal-noise estimates may become highly uncertain and sensitive to parameters of the optimisation method such as the bounds of the search interval, even when numerical optimisation succeeds. Whereas such observations are often made in passing in the recent literature [e.g., @ADL24, supplementary material], the statistical limits of the reliability of double-pass internal-noise estimation remain unclear, and no clear recommendations exist for its applicability in the context of a small number of trials or high expected noise. 
+Perhaps most importantly, the statistical reliability of double-pass measurements depends on the relationship between the underlying internal-noise parameter and the observable response probabilities. Specifically, conventional double-pass estimation proceeds by jointly recovering an observer's response criterion and internal noise through the minimisation of the discrepancy between observed and model-predicted response statistics: the probability of agreement over repeated trials, and the probability of answering each of the response categories (i.e., marginal response proportions). Crucially, this procedure faces an important constraint on practical identifiability: as internal noise increases, distinct noise values generate increasingly similar response distributions, while smaller numbers of trials make these distributions harder to distinguish because of greater sampling variability. As a result, internal-noise estimates may become highly uncertain and sensitive to parameters of the optimisation method such as the bounds of the search interval, even when numerical optimisation succeeds. Whereas such observations are often made in passing in the recent literature [e.g., @ADL24, supplementary material], the statistical limits of double-pass internal-noise estimation remain unclear, and no clear recommendations exist for its applicability when few stimulus pairs are available or internal noise is expected to be high. 
 
-Here, we investigate these reliability constraints both analytically and through simulations. First, we derive an analytical formula for the sensitivity of observed double-pass consistency to true internal noise, and provide approximate sample-size requirements for resolving differences on the internal-noise scale. Second, we use simulations with varying levels of response bias, internal noise, sample size, fitting algorithm, and parameter bounds to confirm that estimation accuracy deteriorates substantially at high noise levels, and is especially sensitive to the upper bound of the noise search interval (e.g., [0, 5] vs. [0, 10]). Finally, we introduce a multinomial-likelihood formulation of double-pass estimation that enables likelihood-based uncertainty quantification. We show that, while it inherits the same constraints on reliability as the traditional MSE method, it allows computing confidence intervals with approximately nominal empirical coverage of the generating internal-noise value. Together, these analyses distinguish limitations of the estimation procedure from the more fundamental limits imposed by the information available in repeated behavioural responses, and help calibrate expectations for the accuracy of internal noise measurements in double-pass procedures.
+Here, we investigate these reliability constraints both analytically and through simulations. First, we derive an analytical formula for the sensitivity of expected double-pass agreement to internal noise, and provide approximate sample-size requirements for resolving differences on the internal-noise scale. Second, we use simulations with varying levels of response criterion, internal noise, sample size, fitting algorithm, and parameter bounds to confirm that estimation accuracy deteriorates substantially at high noise levels, and is especially sensitive to the upper bound of the noise search interval (e.g., [0, 5] vs. [0, 10]). Finally, we introduce a multinomial-likelihood formulation of double-pass estimation that enables likelihood-based uncertainty quantification. We show that, whereas it inherits the same constraints on reliability as the traditional mean squared error (MSE) method, it allows computing confidence intervals with  empirical coverage close to the nominal level. Together, these analyses distinguish limitations of the estimation procedure from the more fundamental limits imposed by the information available in repeated behavioural responses, and help calibrate expectations for the accuracy of internal noise measurements in double-pass procedures.
 
 # Model and estimation
 
 ## Double-pass SDT model
 
-We model double-pass responses using a two-response signal detection model [@green1966signal; @macmillan2005detection]. Each stimulus $i$ has a latent evidence value $s_{i}\sim\mathcal{N}(0, 1)$. In the double-pass design, both presentations share this evidence, but each is corrupted by independent noise samples $\epsilon_{i,r}$ from the same normal (Gaussian) distribution with standard deviation $\sigma$ (internal noise):
+We model double-pass responses using a two-response signal detection model [@green1966signal; @macmillan2005detection]. The latent evidence values associated with individual stimuli are independently drawn from a standard normal distribution, $s_i\overset{\mathrm{iid}}{\sim}\mathcal{N}(0,1)$. In the double-pass design, both presentations share this evidence, but each is corrupted by independent noise samples $\epsilon_{i,r}$ from the same Gaussian distribution with standard deviation $\sigma$ (internal noise):
 
 $$
 x_{i,r}=s_i+\epsilon_{i,r},\qquad \epsilon_{i,r}\overset{\mathrm{iid}}{\sim}\mathcal{N}(0,\sigma^2).
 $$ {#eq-sdt-002}
 
-where $r\in\{1,2\}$ is the index of the repeated presentation. The observer responds `stim1` if the decision variable $x_{i,r}\leq b$ and `stim2` otherwise, where $b$ is a fixed response criterion. Positive values of $b$ favour `stim1`; negative values favour `stim2`. The two model parameters are therefore the criterion $b$ and internal-noise magnitude $\sigma$. 
+where $r\in\{1,2\}$ is the index of the presentation. The observer responds `stim1` if the decision variable $x_{i,r}\leq b$ and `stim2` otherwise, where $b$ is a fixed response criterion. Positive values of $b$ favour `stim1`; negative values favour `stim2`. The two model parameters are therefore the criterion $b$ and internal-noise magnitude $\sigma$. 
 
-In double-pass trials, shared stimulus evidence makes the two decision variables $x_{i,1}$ and $x_{i,2}$ correlated even though their internal-noise terms are independent. Their correlation is $\rho=1/(1+\sigma^2)$; the standardised criterion is $a=b/\sqrt{1+\sigma^2}$, giving $\Pr(\mathrm{stim1})=\Phi(a)$ (where $\Phi$ is the standard normal cumulative distribution function, CDF). These relationships follow from the bivariate Gaussian decision-variable distribution; full derivations and the corresponding response-pattern probabilities are provided in @apx-math. In particular, we note here that repeated decisions become less correlated as internal noise increases.
+In double-pass trials, shared stimulus evidence makes the two decision variables $x_{i,1}$ and $x_{i,2}$ correlated even though their internal-noise terms are independent. Their correlation is $\rho=1/(1+\sigma^2)$; the standardised criterion is $a=b/\sqrt{1+\sigma^2}$, giving $\Pr(\mathrm{stim1})=\Phi(a)$ (where $\Phi$ is the standard normal cumulative distribution function, CDF). These relationships follow from the bivariate Gaussian decision-variable distribution; full derivations and the corresponding response-pattern probabilities are provided in @apx-math. In particular, the correlation between the decision variables on repeated presentations decreases as internal noise increases.
 
-@fig-sdt-assumptions illustrates this generative SDT model using 1,000 simulated repeated trials, with $\sigma$=0.8 and $b$=0.4. Stimulus evidence varies across trials (panel A), whereas internal noise is independently sampled across the two presentations of each stimulus (panel B). Adding internal noise to the stimulus evidence produces a Gaussian distribution of internal decision variables (panel C). The observer's probability of choosing stimulus 2 is determined by the position of the stimulus evidence relative to the response criterion (panel D). Although internal noise is independent across presentations, the two decision variables are marginally correlated because they share the same stimulus evidence (panel E). Finally, the probability of agreement (i.e., of producing the same response twice) depends on the conditional response probability associated with each stimulus (panel F).
+@fig-sdt-assumptions illustrates this generative SDT model using 1,000 simulated stimulus pairs, with $\sigma$=0.8 and $b$=0.4. Stimulus evidence varies across trials (panel A), whereas internal noise is independently sampled across the two presentations of each stimulus (panel B). For a given stimulus, adding Gaussian internal noise produces a conditional Gaussian distribution of decision variables (panel C). The observer's probability of choosing `stim2` is determined by the position of the stimulus evidence relative to the response criterion (panel D). Although the decision variables are independent conditional on stimulus evidence, they are correlated across stimuli because they share the same stimulus evidence (panel E). Finally, the probability of agreement (i.e., of producing the same response twice) depends on the conditional response probability associated with each stimulus (panel F).
 
 ```{r}
 #| label: fig-sdt-assumptions
@@ -181,7 +181,7 @@ In double-pass trials, shared stimulus evidence makes the two decision variables
 #| fig-width: 12
 #| fig-height: 8
 #| fig-cap: |
-#|   Illustration of the Gaussian double-pass signal detection theory model. (A) Stimulus evidence is sampled from a standard normal distribution. (B) Independent Gaussian internal noise is added to the evidence on each presentation. (C) The conditional distribution of the internal decision variable for a given stimulus, with vertical lines indicating the stimulus evidence (dashed) and response criterion (dotted). (D) The probability of choosing stimulus 2 as a function of stimulus evidence, determined by the fixed response criterion. (E) Correlation between decision variables across presentations arising from shared stimulus evidence; dashed lines indicate the response criterion. (F) Expected double-pass agreement conditional on stimulus evidence; horizontal dotted and dashed lines indicate chance-level agreement (0.5) and empirical agreement across trials, respectively. The illustration uses 1,000 stimulus pairs, an internal-noise standard deviation of 0.8, and a response criterion of 0.4.
+#|   Illustration of the Gaussian double-pass signal detection theory model. (A) Stimulus evidence is sampled from a standard normal distribution. (B) Independent Gaussian internal noise is added to the evidence on each presentation. (C) The conditional distribution of the internal decision variable for a given stimulus, with vertical lines indicating the stimulus evidence (dashed) and response criterion (dotted). (D) The probability of choosing stim2 as a function of stimulus evidence, determined by the fixed response criterion. (E) Correlation between decision variables across presentations arising from shared stimulus evidence; dashed lines indicate the response criterion. (F) Expected double-pass agreement conditional on stimulus evidence; horizontal dotted and dashed lines indicate chance-level agreement (0.5) and empirical agreement across trials, respectively. The illustration uses 1,000 stimulus pairs, an internal-noise standard deviation of 0.8, and a response criterion of 0.4.
 
 # Load the script that generates the figures
 source ("code/sdt_model_figure.R", local = TRUE)
@@ -192,7 +192,7 @@ print(p_assumptions)
 
 ## Double-pass agreement and the fundamental estimation constraint
 
-The key empirical statistic for internal-noise estimation is the probability of agreement $p_{\mathrm{agree}}$ across repeated presentations. Expected double-pass agreement depends jointly on response bias and internal noise. Under the SDT model, this relationship can be derived analytically from the bivariate normal distribution of repeated decision variables (see @apx-math). In the special case of zero response bias, the general expression simplifies to:
+The key empirical statistic for internal-noise estimation is the proportion of repeated stimuli for which the observer produces the same response on both presentations. Under the SDT model, the expected probability of double-pass agreement, $p_{\mathrm{agree}}(b,\sigma)$, depends jointly on the response criterion $b$ and internal noise $\sigma$. This probability can be derived analytically from the bivariate normal distribution of repeated decision variables (see @apx-math). In the special case of zero response bias ($b=0$), the expression simplifies to:
 
 $$
 p_{\mathrm{agree}}(0,\sigma)
@@ -202,15 +202,15 @@ p_{\mathrm{agree}}(0,\sigma)
 \arcsin\left(\frac{1}{1+\sigma^2}\right).
 $$ {#eq-sdt-011}
 
-This relation imposes a fundamental constraint on the reliability of internal-noise estimates. As internal noise increases, expected agreement approaches chance:
+This relation imposes a fundamental constraint on the precision of internal-noise estimates. For any fixed finite response criterion $b$, expected agreement approaches 0.5 as internal noise increases:
 
 $$
-\lim_{\sigma \to \infty} p_{\mathrm{agree}}(\sigma) = 0.5.
+\lim_{\sigma \to \infty} p_{\mathrm{agree}}(b,\sigma) = \frac{1}{2}.
 $$ {#eq-sdt-012}
 
 The consequence is that high internal-noise values produce very similar observable agreement rates. For instance, the expected agreement rate differs substantially between low and moderate noise values, but only minimally between high noise values. Thus, distinguishing $\sigma = 1$ from $\sigma = 2$ is much easier than distinguishing $\sigma = 4$ from $\sigma = 5$, even if the difference on the internal-noise scale is the same.
 
-The combined illustration in @fig-agreement-identification juxtaposes the full agreement curves with the zero-bias discrimination limit. This limitation is statistical rather than computational. No optimiser can reliably distinguish two internal-noise values if they imply agreement probabilities that differ by less than the sampling variability of the observed agreement rate. With $N$ double-pass observations and true agreement probability $p$, the standard error of the observed agreement rate follows the usual binomial approximation [@casella2002statistical]:
+@fig-agreement-identification juxtaposes the full agreement curves with the zero-bias discrimination limit. This limitation is statistical rather than computational. No optimiser can reliably distinguish two internal-noise values if they imply agreement probabilities that differ by less than the sampling variability of the observed agreement rate. With $N$ double-pass observations and true agreement probability $p$, the standard error of the observed agreement rate is given by the standard deviation of a binomial proportion [@casella2002statistical]:
 
 $$
 \mathrm{SE}(\widehat{p}_{\mathrm{agree}})
@@ -326,7 +326,7 @@ p_agreement_by_bias <- ggplot(
     scale_colour_manual(
         values = bias_cols,
         breaks = names(bias_cols),
-        name = "Absolute response bias"
+        name = "Absolute response criterion"
         ) +
     labs(
         x = "Internal noise",
@@ -407,13 +407,13 @@ p_resolution <- ggplot() +
 
 ## MSE estimation using summary statistics
 
-To estimate response bias $b$ and internal noise $\sigma$ from observed statistics, the classical procedure uses MSE estimation [@burgess1988visual; @hasan2012estimation; @neri2010how]. Let $\widehat{p}_{\mathrm{agree}}$ denote the observed agreement rate and $\widehat{p}_{\mathrm{stim1}}$ the observed marginal proportion of `stim1` responses. For each candidate pair $(b,\sigma)$, the SDT model predicts corresponding values $p_{\mathrm{agree}}(b,\sigma)$ and $p_{\mathrm{stim1}}(b,\sigma)$. The procedure then estimates the pair $(\widehat{b}, \widehat{\sigma})$ that minimises the loss:
+To estimate the response criterion $b$ and internal noise $\sigma$ from observed statistics, the classical procedure uses MSE estimation [@burgess1988visual; @hasan2012estimation; @neri2010how]. Let $\widehat{p}_{\mathrm{agree}}$ denote the observed agreement rate and $\widehat{p}_{\mathrm{stim1}}$ the observed marginal proportion of `stim1` responses. For each candidate pair $(b,\sigma)$, the SDT model predicts corresponding values $p_{\mathrm{agree}}(b,\sigma)$ and $p_{\mathrm{stim1}}(b,\sigma)$. The procedure then estimates the pair $(\widehat{b}, \widehat{\sigma})$ that minimises the loss:
 
 $$
 \mathcal{L}_{\mathrm{MSE}}(b,\sigma) = \left[\widehat{p}_{\mathrm{agree}}-p_{\mathrm{agree}}(b,\sigma) \right]^2 + \left[ \widehat{p}_{\mathrm{stim1}} - p_{\mathrm{stim1}}(b,\sigma) \right]^2.
 $$ {#eq-sdt-014}
 
-Candidate values for $(\widehat{b}, \widehat{\sigma})$ are typically searched over a predefined grid. This procedure is computationally transparent and easy to implement. However, it treats the two summary statistics as equally weighted continuous quantities and ignores the multinomial sampling structure of the underlying double-pass responses. In @sec-multinomial, we will introduce a multinomial-likelihood estimator and compare it to MSE.
+Candidate values for $(\widehat{b}, \widehat{\sigma})$ are typically searched over a predefined grid. This procedure is computationally transparent and easy to implement. However, it treats the two summary statistics as equally weighted continuous quantities and ignores the multinomial sampling structure of the underlying double-pass responses. In @sec-multinomial, we will introduce a multinomial-likelihood estimator and compare it with MSE estimation.
 
 # Study 1: Reliability limits of internal-noise estimation using double passes
 
@@ -443,19 +443,29 @@ d_agree_d_noise_bias0 <- function (noise) {
 
 ## Delta-method precision approximation
 
-To approximate the number of double-pass observations required to estimate internal noise with a desired confidence-interval half-width, we then use the delta method of @casella2002statistical. The observed agreement rate has $\mathrm{SE}(\widehat p)=\sqrt{p(1-p)/N}$, where $p$ is the true agreement probability $p_{\text{agree}}(b,\sigma)$ evaluated at zero bias $b=0$ (@eq-sdt-013). The delta method converts that agreement-scale error to the $\sigma$-scale by dividing by $\left|dp_{\text{agree}}/d\sigma\right|$:
+To approximate the number of double-pass observations required to estimate internal noise with a desired confidence-interval half-width, we use the delta method [@casella2002statistical]. The observed agreement rate has $\mathrm{SE}(\widehat p)=\sqrt{p(1-p)/N}$, where $p$ is the true agreement probability $p_{\text{agree}}(b,\sigma)$ evaluated at zero response criterion $b=0$ (@eq-sdt-013). The delta method converts that agreement-scale error to the $\sigma$-scale by dividing by $\left|dp_{\text{agree}}/d\sigma\right|$:
 
 $$
-\mathrm{SE}(\widehat\sigma)\approx \sqrt{p(1-p)/N}/|dp_{\text{agree}}/d\sigma|
+\mathrm{SE}(\widehat{\sigma})
+\approx
+\frac{
+    \sqrt{\dfrac{p(1-p)}{N}}
+}{
+    \left|
+        \dfrac{\partial p_{\mathrm{agree}}(0,\sigma)}
+              {\partial \sigma}
+    \right|
+}.
 $$
+Intuitively, uncertainty on the internal-noise scale depends on both the sampling variability of observed agreement (the numerator) and the sensitivity of expected agreement to internal noise (the denominator). As the agreement function flattens, even small fluctuations in observed agreement can translate into large differences in estimated internal noise.
 
-Let $h$ denote the desired confidence-interval half-width on the internal-noise $\sigma$ scale, in the same units as $\sigma$. For example, if we set $h$=0.5, we want the 95% CI for $\widehat{\sigma}$ to be roughly $\widehat{\sigma}\pm 0.5$. Setting the CI half-width equal to $h$ gives:
+Let $h$ denote the desired confidence interval (CI) half-width on the internal-noise scale. For example, setting $h=0.5$ corresponds to targeting an approximate 95% CI of $\widehat{\sigma}\pm 0.5$. Setting the CI half-width equal to $h$ gives:
 
 $$
 \mathrm{SE}(\widehat\sigma)=\frac{h}{z_{1-\alpha/2}}
 $$ {#eq-se}
 
-where $z_{1-\alpha/2}=\Phi^{-1}(1-\alpha/2)$ is the corresponding standard-normal quantile. For a 95% interval, $\alpha=0.05$, so $z_{1-\alpha/2}=z_{0.975}\approx 1.96$. Solving @eq-se for $N$ gives the required sample size:
+where $z_{1-\alpha/2}=\Phi^{-1}(1-\alpha/2)$ is the corresponding standard normal quantile. For a 95% interval, $\alpha=0.05$, so $z_{1-\alpha/2}=z_{0.975}\approx 1.96$. Solving @eq-se for $N$ gives the required sample size:
 
 $$
 N
@@ -505,7 +515,7 @@ delta_recommendations <- n_double_pass_delta(
 
 ## Finite-difference separability analysis
 
-We additionally derive an approximate sample-size requirement for discriminating between two pre-specified internal-noise values separated by $\Delta_\sigma$. Under zero response bias, we define the null agreement probability as $p_0=p_{\mathrm{agree}}(\sigma)$ and the alternative probability as $p_1=p_{\mathrm{agree}}(\sigma+\Delta_\sigma)$.
+We additionally derive an approximate sample-size requirement for discriminating between two pre-specified internal-noise values separated by $\Delta_\sigma$. Under zero response bias, we define the null agreement probability as $p_0=p_{\mathrm{agree}}(0,\sigma)$ and the alternative probability as $p_1=p_{\mathrm{agree}}(0,\sigma+\Delta_\sigma)$.
 
 Using a two-sided normal approximation to a one-sample test of a Bernoulli agreement probability, we can compute the required number of independent double-pass Bernoulli agreement outcomes $N$ to detect an effect size $|p_1-p_0|$ at power $1-\beta$ and significance level $\alpha$ as:
 
@@ -522,7 +532,7 @@ z_{1-\beta}\sqrt{p_1(1-p_1)}
 \right]^2.
 $$ {#eq-sample-size-separability}
 
-where $z_{1-\alpha/2}$ and $z_{1-\beta}$ are the upper-tail standard-normal quantiles for the two-sided test at level $\alpha$ and power $1-\beta$. This calculation provides a heuristic measure of agreement-scale resolution rather than a formal power guarantee for joint estimation of response bias and internal noise.
+where $z_{1-\alpha/2}$ and $z_{1-\beta}$ are the standard normal quantiles for the two-sided test at level $\alpha$ and power $1-\beta$. This calculation provides a heuristic measure of agreement-scale resolution, but it is not a formal power guarantee for the joint estimation of response criterion and internal noise.
 
 ```{r finite-difference-sample-size}
 #| include: false
@@ -575,7 +585,7 @@ resolution_recommendations <- n_double_pass_resolution_power(
 
 ## Summary of analytical sample-size approximations
 
-@tbl-study1-sample-size summarises the approximate number of double-pass stimulus pairs required under the zero-bias Gaussian SDT model. The delta method targets a 95% confidence-interval half-width of 0.5 on the internal-noise scale. The finite-difference approximation targets 80% power at a two-sided 5% significance level for distinguishing noise values separated by 0.5. Both are approximations based on agreement probabilities, not guarantees for simultaneous estimation of response bias and noise.
+@tbl-study1-sample-size summarises the approximate number of double-pass stimulus pairs required under the zero-bias Gaussian SDT model. The delta method targets a 95% confidence-interval half-width of 0.5 on the internal-noise scale. The finite-difference approximation targets 80% power for a two-sided test at the 5% significance level for distinguishing noise values separated by 0.5. Both are approximations based on agreement probabilities, not guarantees for simultaneous estimation of response criterion and noise.
 
 ```{r}
 #| label: tbl-study1-sample-size
@@ -622,9 +632,9 @@ knitr::kable(
         )
 ```
 
-These analytical results quantify how little expected agreement changes at high internal noise under a zero-bias model. Telling apart noise values of 1.0 vs 1.5 (units of standard deviation) requires detecting a 6.7% difference in agreement, which needs at least 397 repeated trials at 80% power; for 2.0 vs. 2.5, this number rises to 4,800 trials.
+These analytical results quantify how little expected agreement changes at high internal noise under a zero-bias model. Detecting an increase in internal-noise standard deviation from a reference value of 1.0 to 1.5 requires detecting a difference in agreement of 6.7 percentage points, corresponding to approximately 400 stimulus pairs at 80% power. For an increase from 2.0 to 2.5, this number rises to approximately 4,800 stimulus pairs.
 
-Study 2 examines the consequences for joint recovery of noise and response bias from finite samples, and tests whether design choices in the optimisation procedure alter that recovery.
+Study 2 examines the consequences for joint recovery of internal noise and response criterion from finite samples, and tests whether design choices in the optimisation procedure alter that recovery.
 
 # Study 2: Factors that influence MSE estimation accuracy
 
@@ -632,21 +642,21 @@ Study 2 examines the consequences for joint recovery of noise and response bias 
 
 ### Simulation design
 
-We conducted a factorial simulation study to examine how the MSE estimation of internal noise depends, in practice, on factors linked to the observer (true internal noise and response bias), the experiment (number of trials), and the estimation procedure. 
+We conducted a factorial simulation study to examine how the accuracy of MSE-based internal-noise estimation depends on factors related to the observer (true internal noise and response criterion), the experiment (number of trials), and the estimation procedure. 
 
 ### Data generation
 
-Each simulated dataset consisted of binary responses generated from the SDT model. We varied the number of double-pass stimulus pairs (100, 200, or 500), generating response bias (−2 to 2 in increments of 0.5), and generating internal-noise (0 to 5 units of standard deviation, in increments of 0.5). Each generating condition was replicated 1,000 times.
+Each simulated dataset consisted of binary responses generated from the SDT model. We varied the number of double-pass stimulus pairs (100, 200, or 500), the generating response criterion (−2 to 2 in increments of 0.5), and the generating internal-noise standard deviation (0 to 5 in increments of 0.5). Each generating condition was replicated 1,000 times.
 
 ### MSE estimation
 
-The observed data were then summarised as the agreement rate $p_{\text{agree}}$ and the marginal response proportion $p_{\text{stim1}}$. We estimated $(\widehat{b}, \widehat{\sigma})$  by minimising the discrepancy between observed and predicted summary statistics as in @eq-sdt-014. We compared two optimisation algorithms: a standard grid search over candidate values; and differential evolution (`DEoptim`), a population-based, stochastic evolutionary algorithm [@DEoptim2011a; @DEoptim2011b]. Both algorithms require lower and upper search bounds. We compared two alternative upper bounds for internal noise: [0, 5] and [0, 10]; the search interval for response bias was held constant at [-5, 5]. All four configurations (2 algorithms, 2 bounds) were evaluated on identical simulated observations.
+The observed data were then summarised as the agreement rate $p_{\text{agree}}$ and the marginal response proportion $p_{\text{stim1}}$. We estimated $(\widehat{b}, \widehat{\sigma})$ by minimising the discrepancy between observed and predicted summary statistics as in @eq-sdt-014. We compared two optimisation algorithms: a standard grid search over candidate parameter values, with grid spacings of 0.1 for both the response criterion and internal noise; and differential evolution (`DEoptim`), a population-based stochastic optimisation algorithm [@DEoptim2011a; @DEoptim2011b]. Both algorithms require lower and upper search bounds. We compared two search intervals for internal noise: [0, 5] and [0, 10]; the search interval for response criterion was held constant at [-5, 5]. All four configurations (2 algorithms, 2 bounds) were evaluated on identical simulated observations.
 
 ### Recovery metrics
 
-For each fitted dataset, we recorded parameter estimates, objective values, convergence status, boundary hits (i.e., whether the estimated parameter coincides with the lower or upper bound of the search interval), and computation time. 
+For each fitted dataset, we recorded parameter estimates, objective values, convergence status, boundary hits (i.e., whether the estimate reaches the lower or upper bound of the search interval), and computation time. 
 
-Internal-noise estimation error was defined as $e_\sigma = \widehat{\sigma} - \sigma$, and summarised using signed bias, root mean squared error (RMSE), and quantiles of the error distribution:
+Internal-noise estimation error was defined as $e_\sigma = \widehat{\sigma} - \sigma$, and summarised using mean signed error (bias), root mean squared error (RMSE), and quantiles of the error distribution:
 
 $$
 \mathrm{Bias}
@@ -772,13 +782,13 @@ paired_summary <- read.csv(file = "simulation_results/paired_summary.csv")
 
 ## Results
 
-In @fig-simulation-results, panels A and B show the internal-noise and response-criterion errors, respectively, for the MSE estimators examined in Study 2. Panels C and D show the corresponding multinomial-likelihood results examined in Study 3. Internal-noise MSE estimates (panel A) exhibited substantial positive mean estimation errors at intermediate noise levels, with the magnitude and location of the maximum depending strongly on the imposed upper fitting bound. Under a bound of 5, estimation errors became negative (i.e., internal noise was underestimated) at high generating noise, whereas increasing the bound to 10 produced pronounced positive errors (i.e., overestimation) over a wider range. These patterns were remarkably similar across optimisation algorithms and relatively insensitive to the generating response criterion.
+@fig-simulation-results shows internal-noise and response-criterion estimation errors for the MSE estimators examined in Study 2 (panels A and B, respectively; panels C and D show the corresponding multinomial-likelihood results examined in Study 3). Internal-noise MSE estimates (panel A) exhibited substantial positive mean estimation errors at intermediate noise levels, with the magnitude and location of the peak in mean estimation error depending strongly on the imposed upper fitting bound. Under a bound of 5, estimation errors became negative (i.e., internal noise was underestimated) at high generating noise, whereas increasing the bound to 10 produced pronounced positive errors (i.e., overestimation) over a wider range. These patterns were remarkably similar across optimisation algorithms and relatively insensitive to the generating response criterion.
 
-The (positive) mean estimation errors observed at moderate-to-high internal noise were largely driven by asymmetric sampling distributions of the estimated internal-noise parameter. Further analysis revealed that median signed estimation errors remained considerably closer to zero than mean errors (@fig-noise-error-distribution). The corresponding sampling distributions showed substantial probability mass near the imposed upper bound, indicating that weakly informative datasets frequently yielded boundary-limited estimates. Thus, the large positive mean errors primarily reflect the influence of extreme, upper-bound-constrained estimates rather than uniformly large overestimation across simulated datasets.
+The positive mean estimation errors observed at moderate-to-high internal noise were largely driven by asymmetric sampling distributions of internal-noise estimates. Further analyses revealed that median signed estimation errors generally remained closer to zero than mean errors. These distributional properties were also observed for the multinomial-likelihood estimator examined in Study 3 (see @fig-noise-error-distribution in @apx-rmse). In particular, the sampling distributions showed substantial probability mass at or near the imposed upper bound, indicating that weakly informative datasets frequently yielded boundary-limited estimates.
 
 Response-criterion estimates (panel B) displayed a different, approximately antisymmetric pattern. Under the wider fitting bound, estimated criteria tended to be more extreme than the generating values: positive criteria were estimated as more positive, and negative criteria as more negative, particularly at moderate-to-high internal-noise levels. Conversely, when internal noise was underestimated under the narrower bound, estimated criteria tended to move toward zero.
 
-These patterns are consistent with the fact that responses depend on the standardised criterion $a=b/\sqrt{1+\sigma^2}$, so the model can trade off $b$ against $\sigma$: if $\widehat{\sigma}$ is too high, a larger $|\widehat{b}|$ can still produce similar response rates. That is why the near-zero average criterion bias in @tbl-simulation-summary is misleading: even though large positive and negative criterion errors cancel out across generating conditions, the error for any given criterion can be substantial.
+These patterns are consistent with the fact that marginal response probabilities depend on the standardised criterion $a=b/\sqrt{1+\sigma^2}$, so the model can trade off $b$ against $\sigma$: if $\widehat{\sigma}$ is too high, a larger $|\widehat{b}|$ can still produce similar response rates. Consequently, the near-zero average criterion bias in @tbl-simulation-summary masks potentially substantial condition-specific biases: even though large positive and negative criterion errors cancel out across generating conditions, the error for any given criterion can be substantial.
 
 ```{r}
 #| label: fig-simulation-results
@@ -1152,7 +1162,7 @@ table_display |>
 
 # Study 3: An alternative multinomial-likelihood estimator provides confidence intervals {#sec-multinomial}
 
-Studies 1 and 2 demonstrate that internal-noise estimates obtained from double-pass measurements can be highly uncertain, particularly at high noise levels and with limited numbers of observations. Although increasing sample size can improve estimation precision, the number of observations required to distinguish high internal-noise values may be prohibitively large. These limitations make it essential to quantify the uncertainty associated with individual estimates rather than relying on point estimates alone. To this end, we introduce a multinomial-likelihood approach that enables the construction of profile-likelihood confidence intervals. We compare its point-estimation accuracy with conventional MSE estimation and evaluate the empirical coverage and informativeness of the resulting confidence intervals.
+Studies 1 and 2 demonstrate that internal-noise estimates obtained from double-pass measurements can be highly uncertain, particularly at high noise levels and with few observations. Although increasing sample size can improve estimation precision, the number of observations required to distinguish high internal-noise values may be prohibitively large. These limitations make it essential to quantify the uncertainty associated with individual estimates rather than relying on point estimates alone. To this end, we introduce a multinomial-likelihood approach that enables the construction of profile-likelihood confidence intervals. We compare its point-estimation accuracy with conventional MSE estimation and evaluate the empirical coverage and informativeness of the resulting confidence intervals.
 
 ## Methods
 
@@ -1160,15 +1170,15 @@ Studies 1 and 2 demonstrate that internal-noise estimates obtained from double-p
 
 Conventional MSE estimation fits the observed agreement and marginal response proportions without explicitly modelling their joint sampling distribution. Although these statistics retain the information relevant to the model parameters under the assumed double-pass model, their sampling uncertainty depends on the number of observations. For example, agreement on 3 out of 5 stimulus pairs provides considerably less precise information than agreement on 300 out of 500 pairs. To account explicitly for this sampling variability and quantify uncertainty in parameter estimates, we formulate the double-pass response-pattern counts using a multinomial likelihood.
 
-In more detail, each double-pass trial produces one of four response patterns: $(1,1)$, $(1,2)$, $(2,1)$, or $(2,2)$, where the indices denote the responses on the first and second presentations. Let $(n_{11},n_{12},n_{21},n_{22})$ denote the observed response-pattern counts, with $N=n_{11}+n_{12}+n_{21}+n_{22}$ stimulus pairs. For parameters $\theta=(b,\sigma)$, the corresponding model probabilities are $\boldsymbol{\pi}(\theta) =(\pi_{11},\pi_{12},\pi_{21},\pi_{22})$. We model the response-pattern counts as a multinomial outcome [@agresti2013categorical]. Dropping constants independent of $\theta$, the negative log-likelihood is:
+Each double-pass stimulus pair yields one of four response patterns: $(1,1)$, $(1,2)$, $(2,1)$, or $(2,2)$, where the indices denote the responses on the first and second presentations. Let $(n_{11},n_{12},n_{21},n_{22})$ denote the observed response-pattern counts, with $N=n_{11}+n_{12}+n_{21}+n_{22}$ stimulus pairs. For parameters $\theta=(b,\sigma)$, the corresponding model probabilities are $\boldsymbol{\pi}(\theta) =(\pi_{11},\pi_{12},\pi_{21},\pi_{22})$. We model the response-pattern counts as a multinomial outcome [@agresti2013categorical]. Dropping constants independent of $\theta$, the negative log-likelihood is:
 
 $$
 -\log L(\theta)=-\sum_{j,k}n_{jk}\log\pi_{jk}(\theta).
 $$ {#eq-sdt-020}
 
-The maximum-likelihood estimate is the parameter vector minimising this negative log-likelihood [@pawitan2001all]. This objective function uses the full response-pattern count vector, accounts for the number of observations, respects the dependence among response-pattern counts, and constrains the predicted probabilities to sum to one.
+The maximum-likelihood estimate is the parameter vector that minimises this negative log-likelihood [@pawitan2001all]. This objective function uses the full response-pattern count vector, accounts for the number of observations, respects the dependence among response-pattern counts, and constrains the predicted probabilities to sum to one.
 
-Under the double-pass model, the two disagreement probabilities are identical, $\pi_{12}(b,\sigma)=\pi_{21}(b,\sigma)$. Consequently, the parameter-dependent part of the multinomial likelihood can be written as:
+Under the assumed double-pass model, the two presentations are exchangeable: conditional on stimulus evidence, responses are generated independently according to the same response rule, with a constant response criterion and the same internal-noise distribution across presentations. Consequently, if $q(s)$ denotes the probability of choosing `stim1` for a stimulus with evidence $s$, the two disagreement patterns have identical conditional probabilities, $q(s)[1 − q(s)]$. Integrating over the stimulus-evidence distribution therefore yields identical marginal disagreement probabilities, $\pi_{12}(b, \sigma) = \pi_{21}(b, \sigma)$. As a result, the parameter-dependent part of the multinomial likelihood can be written as:
 
 $$
 L(b,\sigma)
@@ -1193,11 +1203,11 @@ n_{12}+n_{21}
 \end{aligned}
 $$ {#eq-sdt-023}
 
-Thus, in order to estimate $b$ and $\sigma$, the multinomial estimator uses the same summary statistics as MSE ($\widehat p_{\mathrm{agree}}$ and $\widehat p_{\mathrm{stim1}}$), as well as $N$.   Whereas the conventional MSE approach minimises equally weighted squared discrepancies, the multinomial likelihood accounts for the sampling distribution of the response patterns.
+Thus, to estimate $b$ and $\sigma$, the multinomial estimator uses the same summary statistics as MSE ($\widehat p_{\mathrm{agree}}$ and $\widehat p_{\mathrm{stim1}}$), as well as $N$.   Whereas the conventional MSE approach minimises equally weighted squared discrepancies, the multinomial likelihood accounts for the sampling distribution of the response patterns.
 
 ### Profile-likelihood confidence intervals
 
-Using the multinomial estimator, we compute profile-likelihood confidence intervals for $b$ and $\sigma$ [@venzon1988method; @pawitan2001all]. Let $\mathrm{NLL}_{\min}$ denote the minimum negative log-likelihood obtained when both parameters are freely estimated. To compute a confidence interval for internal noise, we fix $\sigma$ at a grid of candidate values and re-optimise $b$ for each fixed value. This yields the profile negative log-likelihood $\mathrm{NLL}_{\mathrm{profile}}(\sigma)$. The approximate $100(1-\alpha)\%$ profile-likelihood confidence interval consists of values whose profile negative log-likelihood is within the likelihood-ratio cut-off: 
+Using the multinomial estimator, we compute profile-likelihood confidence intervals for $b$ and $\sigma$ [@venzon1988method; @pawitan2001all]. Let $\mathrm{NLL}_{\min}$ denote the minimum negative log-likelihood obtained when both parameters are jointly estimated. To compute a confidence interval for internal noise, we successively fix $\sigma$ at each value on a grid of candidate values and re-optimise $b$ for each fixed value. This yields the profile negative log-likelihood $\mathrm{NLL}_{\mathrm{profile}}(\sigma)$. The approximate $100(1-\alpha)\%$ profile-likelihood confidence interval consists of values whose profile negative log-likelihood is within the likelihood-ratio cut-off: 
 
 $$
 \mathrm{NLL}_{\mathrm{profile}}(\sigma)
@@ -1207,15 +1217,13 @@ $$
 \frac{\chi^2_{1,1-\alpha}}{2}.
 $$ {#eq-sdt-037}
 
-For a nominal 95% confidence interval, the cutoff is $\chi^2_{1,0.95}/2\approx1.92$. The same procedure is used for response bias, fixing $b$ and re-optimising $\sigma$. 
+For a nominal 95% confidence interval, the cut-off is $\chi^2_{1,0.95}/2\approx1.92$. The same procedure is used for the response criterion, fixing $b$ and re-optimising $\sigma$.
 
 ### Simulation design
 
-We conducted simulations to evaluate the point-estimate accuracy of the multinomial estimator. Simulation design, data generation, and recovery metrics were the same as in Study 2, allowing the comparison with the accuracy of the MSE estimator obtained in Study 2. 
+We conducted simulations to evaluate the point-estimate accuracy of the multinomial estimator. Simulation design, data generation, and recovery metrics were the same as in Study 2, allowing a direct comparison with the accuracy of the MSE estimator.
 
-The multinomial negative log-likelihood was minimised using two optimisation algorithms: differential evolution (`DEoptim`), which was the same as Study 2, and non-linear optimisation with box constraints (`nlminb`). The `nlminb` implementation used multiple initial values and an explicit evaluation of the zero-noise boundary to reduce numerical convergence problems near $\sigma=0$. 
-
-As in Study 2, all methods used the same parameter bounds, and all fitted configurations were evaluated on identical simulated observations.
+The multinomial negative log-likelihood was minimised using two optimisation algorithms: differential evolution (`DEoptim`), which was the same as Study 2, and nonlinear optimisation with box constraints (`nlminb`). The `nlminb` implementation used multiple initial values and an explicit evaluation of the zero-noise boundary to reduce numerical convergence problems near $\sigma=0$. As in Study 2, all methods used the same parameter bounds, and all fitted configurations were evaluated on identical simulated observations.
 
 For the paired comparison with MSE, we held the optimiser (`DEoptim`) fixed and compared internal-noise RMSEs for matched simulated datasets. We quantified Monte Carlo uncertainty in the difference, RMSE(ML) $-$ RMSE(MSE), using 95% percentile bootstrap intervals obtained by resampling matched datasets within each sample-size, generating-noise, and upper-bound condition (500 bootstrap resamples).
 
@@ -1223,7 +1231,7 @@ For the paired comparison with MSE, we held the optimiser (`DEoptim`) fixed and 
 
 Finally, we conducted an additional simulation to evaluate the frequentist coverage of nominal 95% profile-likelihood confidence intervals obtained from the multinomial estimator. We varied the number of double-pass stimulus pairs (100, 200, and 500), generating response criterion (-2, -1, 0, 1, and 2), generating internal-noise standard deviation (0.5 to 4 in increments of 0.5), and the upper fitting bound for internal noise (5 or 10). Each generating condition was replicated 1,000 times, with the same simulated datasets fitted under both upper-bound conditions.
 
-We used the `nlminb` optimiser only (based on results below showing equivalence between the two procedures) and constructed 95% profile-likelihood confidence intervals for both parameters using a grid of 201 candidate values per profile, re-optimising the nuisance parameter at each value. Only strictly positive generating internal-noise values were considered, thereby excluding the non-regular zero-noise boundary from this coverage analysis.
+We used the `nlminb` optimiser only (based on results below showing very similar recovery performance for the two optimisation algorithms) and constructed 95% profile-likelihood confidence intervals for both parameters using a grid of 201 candidate values per profile, re-optimising the nuisance parameter at each value. Only strictly positive generating internal-noise values were considered, thereby excluding the non-regular zero-noise boundary from this coverage analysis.
 
 For each configuration, we recorded optimiser convergence, interval availability, empirical coverage, interval width, and whether the upper confidence limit for internal noise reached the imposed fitting bound. Intervals were classified as available when the fit converged and both endpoints were finite and correctly ordered. Coverage was calculated conditional on interval availability, with availability reported separately. Monte Carlo uncertainty in empirical coverage was quantified using 95% Wilson score intervals.
 
@@ -1231,7 +1239,7 @@ For each configuration, we recorded optimiser convergence, interval availability
 
 ### Recovery metrics
 
-In @fig-simulation-results, panels C and D show mean signed estimation errors for internal noise and response criterion, respectively, using multinomial likelihood, with panels A and B providing the corresponding MSE comparison from Study 2. Similarly, @tbl-simulation-summary (methods: `nlminb` and `DE-ML`) summarises parameter-recovery performance across three sample sizes (100, 200, and 500 double-pass trials), two ML optimisation algorithms, and two internal-noise upper bounds (5 and 10). Across configurations, the ML estimation procedures achieved recovery accuracy broadly comparable to the classical MSE estimate. 
+In @fig-simulation-results, panels C and D show mean signed estimation errors for internal noise and response criterion, respectively, using multinomial likelihood, with panels A and B providing the corresponding MSE comparison from Study 2. Similarly, @tbl-simulation-summary (methods: `nlminb` and `DE-ML`) summarises parameter-recovery performance across three sample sizes (100, 200, and 500 double-pass trials), two ML optimisation algorithms, and two internal-noise upper bounds (5 and 10). Across configurations, the ML estimation procedures achieved recovery accuracy broadly comparable to conventional MSE estimation. 
 
 ### Matched comparison
 
@@ -1298,25 +1306,25 @@ paired_summary |>
     theme(legend.position = "bottom")
 ```
 
-@fig-paired-rmse shows the paired difference in internal-noise root mean squared error (RMSE) between the ML and MSE estimates, holding the `DEoptim` algorithm fixed. Estimates were paired across identical response sets. Negative ML-minus-MSE differences favour the multinomial criterion, but that difference in RMSE is small relative to the overall error shown in @tbl-simulation-summary.
+@fig-paired-rmse shows the paired difference in internal-noise root mean squared error (RMSE) between the ML and MSE estimates, holding the `DEoptim` algorithm fixed. Both estimates were obtained from the same simulated datasets. Negative ML-minus-MSE differences favour the multinomial criterion, but these differences in RMSE were small relative to the overall error shown in @tbl-simulation-summary.
 
 ### Coverage of profile-likelihood confidence intervals
 
-Finally, we evaluated the coverage and informativeness of nominal 95% profile-likelihood confidence intervals across strictly positive generating internal-noise values (@apx-ci-coverage). Interval availability (i.e., conditions where the fit converged, and both endpoints were finite) was high across all conditions, ranging from 99.9% to 100%. 
+Finally, we evaluated the coverage and informativeness of nominal 95% profile-likelihood confidence intervals across strictly positive generating internal-noise values (@apx-ci-coverage). Interval availability (i.e., the proportion of fits yielding finite, correctly ordered interval endpoints) was high across all conditions, ranging from 99.9% to 100%. 
 
-As expected, confidence-interval widths were substantially larger under an upper fitting bound of 10 than under a bound of 5. Moreover, depending on sample size and fitting bound, 33.3% to 67.8% of available intervals reached the imposed upper bound. 
+As expected, confidence-interval widths were substantially larger under an upper fitting bound of 10 than under a bound of 5. Moreover, depending on sample size and fitting bound, 33.3% to 67.8% of available intervals reached the imposed upper bound.
 
-Empirical coverage of the internal-noise intervals ranged from 95.6% to 96.6% when pooled across generating parameter values, sample sizes, and upper-bound conditions (@tbl-profile-ci-performance).
+When pooled across generating parameter values, empirical coverage of the internal-noise intervals ranged from 95.6% to 96.6% across the six combinations of sample size and upper fitting bound (@tbl-profile-ci-performance).
 
-In sum, the profile-likelihood intervals often correctly contained the generating parameter, but often provide limited information about its upper magnitude. Condition-specific coverage for both internal noise and response criterion is presented in @fig-profile-ci-coverage. 
+In sum, the profile-likelihood intervals achieved empirical coverage close to the nominal level, but frequently provided limited information about the upper magnitude of internal noise. Condition-specific coverage for both internal noise and response criterion is presented in @fig-profile-ci-coverage.
 
 # Discussion
 
-Across three studies, we provided both analytical and empirical insights into the reliability of double-pass estimates of internal noise in reverse correlation experiments. Our analytical calculations and simulations converge on a central conclusion: the sensitivity of double-pass agreement to internal noise values decreases sharply as internal noise increases and, for practical amounts of experimental trials, large noise values are typically weakly identified even when fitting algorithms return apparently stable parameter estimates.
+Across three studies, we provided both analytical and simulation-based insights into the reliability of double-pass estimates of internal noise in reverse-correlation experiments. Our analytical calculations and simulations converge on a central conclusion: the sensitivity of double-pass agreement to internal noise values decreases sharply as internal noise increases and, for sample sizes typical of psychophysical experiments, high internal-noise values are typically weakly identified even when fitting algorithms return apparently stable parameter estimates.
 
 ## Fundamental limits on the identifiability of internal noise from double passes
 
-Two complementary mechanisms contribute to weak identification of internal noise in double-pass measurements. The first is the decreasing sensitivity of response agreement to internal-noise magnitude. Even when the response criterion is zero, the Fisher information about internal noise decreases asymptotically as $\sigma^{-6}$ (@apx-identifiability). Consequently, maintaining a fixed level of local estimation precision requires increasingly large samples as internal noise increases. Under this asymptotic approximation, doubling an already large internal-noise standard deviation would require approximately 64 times as many observations to achieve comparable precision.
+Two complementary mechanisms contribute to weak identification of internal noise in double-pass measurements. The first is the decreasing sensitivity of response agreement to internal-noise magnitude. Even when the response criterion is zero, the Fisher information about internal noise decreases asymptotically as $\sigma^{-6}$ (@apx-identifiability). Consequently, maintaining a fixed level of absolute local estimation precision requires increasingly large samples as internal noise increases. Under this asymptotic approximation, doubling an already large internal-noise standard deviation would require approximately 64 times as many observations to achieve comparable precision.
 
 The second mechanism arises from the joint estimation of response criterion and internal noise. Marginal response probabilities depend on the standardised criterion $a=b/\sqrt{1+\sigma^2}$, so changes in internal noise can be partly compensated by changes in criterion magnitude. Importantly, this compensation preserves marginal response proportions but not necessarily the joint distribution of responses across repeated presentations. Nevertheless, at high noise levels, the remaining differences between response distributions become increasingly difficult to resolve. This is illustrated by the expected likelihood-ratio deviance surfaces in @fig-identifiability, which show increasingly extended regions of weak identification and criterion–noise dependence.
 
@@ -1326,23 +1334,27 @@ Together, these mechanisms explain why numerically successful estimation does no
 
 Across simulated conditions, the MSE and multinomial objectives produced very similar parameter-recovery performance. Under the assumed Gaussian SDT model, agreement and marginal choice proportion together are sufficient for the model parameters. The multinomial likelihood therefore does not gain additional parameter-relevant information from the raw response-pattern counts; its advantage is to model their joint sampling distribution explicitly [@agresti2013categorical; @pawitan2001all]. The matched comparisons holding `DEoptim` fixed  suggest that changing the fitting criterion provides only modest improvements in point estimation relative to the overall estimation error.
 
-Whereas the multinomial procedure does not improve the accuracy of point estimates, it allows computing confidence intervals. These profile-likelihood confidence intervals exhibited high availability and aggregated conditional coverage close to the nominal level. Nevertheless, many intervals reached the imposed upper fitting bound, particularly at higher generating noise levels. Increasing the upper bound from 5 to 10 substantially increased mean interval width, demonstrating that apparently well-calibrated confidence intervals can remain highly sensitive to fitting constraints. 
+Although multinomial-likelihood estimation provides only modest improvements in point-estimation accuracy, it offers a principled framework for constructing likelihood-based confidence intervals. These profile-likelihood confidence intervals exhibited high availability and pooled empirical coverage close to the nominal level. Nevertheless, many intervals reached the imposed upper fitting bound, particularly at higher generating noise levels. Increasing the upper bound from 5 to 10 substantially increased mean interval width, demonstrating that apparently well-calibrated confidence intervals can remain highly sensitive to fitting constraints. When an interval reaches the imposed upper fitting bound, its upper endpoint may reflect the fitting constraint rather than a limit supported by the observed data. Such intervals should therefore be explicitly flagged as potentially bound-limited.
 
 ## Limitations
 
 Several assumptions restrict the generality of the present results. Stimulus evidence was modelled as normally distributed, internal noise was Gaussian and independent across repeated presentations, and observers were assumed to use a stationary response criterion. These assumptions provide a tractable framework for evaluating parameter identification, but real behavioural data may exhibit lapse responses, temporal dependence, changes in decision criterion, and stimulus-dependent internal variability.
 
-In Study 1, the numerical sample-size calculations were derived from the agreement function under zero response bias. They therefore characterise a specific estimation problem and should not be interpreted as general guarantees for jointly estimating response bias and internal noise. Similarly, in Study 2, the simulation results are conditional on the selected generating parameter ranges. The apparent improvement in RMSE produced by a lower fitting bound partly reflects the fact that the generating noise values were restricted to a range at or below that bound.
+In Study 1, the numerical sample-size calculations were derived from the agreement function under zero response criterion. They therefore characterise a specific estimation problem and should not be interpreted as general guarantees for jointly estimating response criterion and internal noise. Similarly, in Study 2, the simulation results are conditional on the selected generating parameter ranges. The apparent improvement in RMSE produced by a smaller upper fitting bound partly reflects the fact that the generating noise values were restricted to a range at or below that bound.
 
-Several extensions are possible. First, the model could be extended to include lapse rates or non-Gaussian noise. Second, hierarchical versions could estimate participant-level internal noise while partially pooling information across participants. Third, the same likelihood framework could be adapted to tasks with more than two responses, provided the response-pattern probabilities are defined. Finally, Bayesian implementations could combine the multinomial observation model with prior information about plausible internal-noise values, although such models would require careful prior sensitivity analyses.
+Several extensions are possible. First, the model could be extended to include lapse rates or non-Gaussian noise. Second, hierarchical versions could estimate participant-specific internal-noise parameters while partially pooling information across participants. Third, the same likelihood framework could be adapted to tasks with more than two responses, provided the response-pattern probabilities are defined. Finally, Bayesian implementations could combine the multinomial observation model with prior information about plausible internal-noise values, although such models would require careful prior sensitivity analyses.
 
-These limitations do not undermine the value of double-pass measurements, but clarify what such measurements can reliably establish. At high internal-noise levels, distinct parameter values may generate nearly indistinguishable response distributions, making apparently precise point estimates potentially misleading. We therefore recommend reporting internal-noise estimates alongside their uncertainty, the number of double-pass observations, and their sensitivity to plausible parameter bounds. The multinomial-likelihood approach introduced here provides a principled means of quantifying this uncertainty, without claiming to overcome the underlying information limits. Ultimately, the central challenge is not simply to obtain an estimate of internal noise, but to establish whether the available observations constrain its magnitude sufficiently to support a meaningful interpretation.
+These limitations do not undermine the value of double-pass measurements, but clarify what such measurements can reliably establish. At high internal-noise levels, distinct parameter values may generate nearly indistinguishable response distributions, making point estimates potentially misleading when reported in isolation. We therefore recommend that researchers i) anticipate estimation precision when determining the number of double-pass stimulus pairs, ii) report internal-noise estimates alongside measures of estimation uncertainty, iii) assess the sensitivity of estimates and confidence intervals to plausible fitting bounds, and iv) explicitly identify estimates and intervals that reach these bounds. The multinomial-likelihood approach introduced here provides a principled means of quantifying estimation uncertainty without overcoming the underlying information limits. Ultimately, the central challenge is not simply to obtain an estimate of internal noise, but to establish whether the available observations sufficiently constrain its magnitude to support a meaningful interpretation.
 
 \newpage
+
+<!--
 
 # Software availability {.unnumbered}
 
 All methods were implemented using the `palin` R package (available at <https://github.com/neuro-team-femto/palin/>). The detailed code for reproducing analyses and figures is available at <https://github.com/lnalborczyk/doublepass_identifiability>.
+
+-->
 
 # Packages {.unnumbered}
 
@@ -1364,12 +1376,51 @@ grateful::cite_packages(
         "gt",
         "kableExtra",
         "ggh4x",
-        "palin"
+        "palin",
+        "pbivnorm"
         ),
     dependencies = FALSE,
     quiet = TRUE
     )
 ```
+
+# Declarations {.unnumbered}
+
+## Funding {.unnumbered}
+
+No specific funding was received for this study.
+
+## Competing interests {.unnumbered}
+
+The authors declare that they have no relevant financial or non-financial competing interests.
+
+## Ethics approval {.unnumbered}
+
+Not applicable. The study comprised analytical derivations and computer simulations and did not involve human participants, human-participant data, or animals.
+
+## Consent to participate {.unnumbered}
+
+Not applicable. No human participants were recruited.
+
+## Consent for publication {.unnumbered}
+
+Not applicable. The manuscript does not report identifiable information from human participants.
+
+## Availability of data and materials {.unnumbered}
+
+The results are based on mathematical derivations and computer-generated simulation datasets. Scripts and settings used to generate the simulated data are available in the companion repository (<https://github.com/lnalborczyk/doublepass_identifiability>).
+
+## Code availability {.unnumbered}
+
+The Gaussian signal detection theory model and estimation methods are implemented in the open-source `palin` R package (<https://github.com/neuro-team-femto/palin/>). Simulation, analysis, and figure-generation code is available at <https://github.com/lnalborczyk/doublepass_identifiability>.
+
+## Authors' contributions {.unnumbered}
+
+The authors' contributions are specified in the Author Note using the Contributor Role Taxonomy (CRediT).
+
+## Open Practices Statement {.unnumbered}
+
+This study presents analytical derivations and computer simulations. Simulation scripts, analytical and plotting code, and the implementation of the proposed likelihood-based method are available at <https://github.com/lnalborczyk/doublepass_identifiability> and <https://github.com/neuro-team-femto/palin/>. The studies were not preregistered.
 
 \newpage
 
